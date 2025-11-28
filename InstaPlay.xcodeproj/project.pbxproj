@@ -6,17 +6,33 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		5A3586402ED99499003E225F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35863C2ED99499003E225F /* ContentView.swift */; };
+		5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35863D2ED99499003E225F /* InstaPlayApp.swift */; };
+		5A3586422ED99499003E225F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A35863B2ED99499003E225F /* Assets.xcassets */; };
+		5A3586432ED99499003E225F /* SportsAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A35863E2ED99499003E225F /* SportsAssets.xcassets */; };
+		5A3586452ED994C5003E225F /* instaPlayLaunchScreen.gif in Resources */ = {isa = PBXBuildFile; fileRef = 5A3586442ED994C5003E225F /* instaPlayLaunchScreen.gif */; };
+		5A3586522ED994EE003E225F /* BookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3586492ED994EE003E225F /* BookingView.swift */; };
+		5A3586532ED994EE003E225F /* MainTabBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3586502ED994EE003E225F /* MainTabBarView.swift */; };
+		5A3586542ED994EE003E225F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35864B2ED994EE003E225F /* HomeView.swift */; };
+		5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3586462ED994EE003E225F /* ActivitiesView.swift */; };
+		5A3586562ED994EE003E225F /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35864D2ED994EE003E225F /* MoreView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		5A35862B2ED99400003E225F /* InstaPlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstaPlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A35863B2ED99499003E225F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5A35863C2ED99499003E225F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5A35863D2ED99499003E225F /* InstaPlayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstaPlayApp.swift; sourceTree = "<group>"; };
+		5A35863E2ED99499003E225F /* SportsAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = SportsAssets.xcassets; sourceTree = "<group>"; };
+		5A3586442ED994C5003E225F /* instaPlayLaunchScreen.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = instaPlayLaunchScreen.gif; sourceTree = "<group>"; };
+		5A3586462ED994EE003E225F /* ActivitiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitiesView.swift; sourceTree = "<group>"; };
+		5A3586492ED994EE003E225F /* BookingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingView.swift; sourceTree = "<group>"; };
+		5A35864B2ED994EE003E225F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		5A35864D2ED994EE003E225F /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		5A3586502ED994EE003E225F /* MainTabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarView.swift; sourceTree = "<group>"; };
+		5A3586592ED995B8003E225F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		5A35862D2ED99400003E225F /* InstaPlay */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = InstaPlay;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5A3586282ED99400003E225F /* Frameworks */ = {
@@ -32,7 +48,7 @@
 		5A3586222ED99400003E225F = {
 			isa = PBXGroup;
 			children = (
-				5A35862D2ED99400003E225F /* InstaPlay */,
+				5A35863F2ED99499003E225F /* InstaPlay */,
 				5A35862C2ED99400003E225F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +59,80 @@
 				5A35862B2ED99400003E225F /* InstaPlay.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		5A35863F2ED99499003E225F /* InstaPlay */ = {
+			isa = PBXGroup;
+			children = (
+				5A3586592ED995B8003E225F /* Info.plist */,
+				5A35863C2ED99499003E225F /* ContentView.swift */,
+				5A35863D2ED99499003E225F /* InstaPlayApp.swift */,
+				5A3586512ED994EE003E225F /* Core */,
+				5A35863B2ED99499003E225F /* Assets.xcassets */,
+				5A35863E2ED99499003E225F /* SportsAssets.xcassets */,
+				5A3586442ED994C5003E225F /* instaPlayLaunchScreen.gif */,
+			);
+			path = InstaPlay;
+			sourceTree = "<group>";
+		};
+		5A3586472ED994EE003E225F /* ActivitiesView */ = {
+			isa = PBXGroup;
+			children = (
+				5A3586462ED994EE003E225F /* ActivitiesView.swift */,
+			);
+			path = ActivitiesView;
+			sourceTree = "<group>";
+		};
+		5A3586482ED994EE003E225F /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		5A35864A2ED994EE003E225F /* BookingView */ = {
+			isa = PBXGroup;
+			children = (
+				5A3586492ED994EE003E225F /* BookingView.swift */,
+			);
+			path = BookingView;
+			sourceTree = "<group>";
+		};
+		5A35864C2ED994EE003E225F /* HomeView */ = {
+			isa = PBXGroup;
+			children = (
+				5A35864B2ED994EE003E225F /* HomeView.swift */,
+			);
+			path = HomeView;
+			sourceTree = "<group>";
+		};
+		5A35864E2ED994EE003E225F /* MoreView */ = {
+			isa = PBXGroup;
+			children = (
+				5A35864D2ED994EE003E225F /* MoreView.swift */,
+			);
+			path = MoreView;
+			sourceTree = "<group>";
+		};
+		5A35864F2ED994EE003E225F /* VerificationView */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = VerificationView;
+			sourceTree = "<group>";
+		};
+		5A3586512ED994EE003E225F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				5A3586482ED994EE003E225F /* Auth */,
+				5A35864F2ED994EE003E225F /* VerificationView */,
+				5A3586502ED994EE003E225F /* MainTabBarView.swift */,
+				5A35864C2ED994EE003E225F /* HomeView */,
+				5A35864A2ED994EE003E225F /* BookingView */,
+				5A3586472ED994EE003E225F /* ActivitiesView */,
+				5A35864E2ED994EE003E225F /* MoreView */,
+			);
+			path = Core;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +149,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				5A35862D2ED99400003E225F /* InstaPlay */,
 			);
 			name = InstaPlay;
 			packageProductDependencies = (
@@ -109,6 +196,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A3586422ED99499003E225F /* Assets.xcassets in Resources */,
+				5A3586432ED99499003E225F /* SportsAssets.xcassets in Resources */,
+				5A3586452ED994C5003E225F /* instaPlayLaunchScreen.gif in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +209,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A3586402ED99499003E225F /* ContentView.swift in Sources */,
+				5A3586522ED994EE003E225F /* BookingView.swift in Sources */,
+				5A3586532ED994EE003E225F /* MainTabBarView.swift in Sources */,
+				5A3586542ED994EE003E225F /* HomeView.swift in Sources */,
+				5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */,
+				5A3586562ED994EE003E225F /* MoreView.swift in Sources */,
+				5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,9 +353,10 @@
 				DEVELOPMENT_TEAM = UYBZ43XAV8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = InstaPlay/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -288,9 +386,10 @@
 				DEVELOPMENT_TEAM = UYBZ43XAV8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = InstaPlay/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (

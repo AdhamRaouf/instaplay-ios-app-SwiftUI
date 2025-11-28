@@ -11,7 +11,8 @@ import SwiftUI
 struct InstaPlayApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainTabBarRepresentable()
+                .ignoresSafeArea(.all)
         }
     }
 }
