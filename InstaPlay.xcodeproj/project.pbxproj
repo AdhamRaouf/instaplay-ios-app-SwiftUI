@@ -17,6 +17,12 @@
 		5A3586542ED994EE003E225F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35864B2ED994EE003E225F /* HomeView.swift */; };
 		5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3586462ED994EE003E225F /* ActivitiesView.swift */; };
 		5A3586562ED994EE003E225F /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35864D2ED994EE003E225F /* MoreView.swift */; };
+		5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */; };
+		5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A43C4A72EDA6D03003C255E /* constants.swift */; };
+		5A5B1D492EDB8120007FCDEC /* VerificationCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */; };
+		5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */; };
+		5A5B1D4E2EDB891B007FCDEC /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */; };
+		5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,7 +37,13 @@
 		5A35864B2ED994EE003E225F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		5A35864D2ED994EE003E225F /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
 		5A3586502ED994EE003E225F /* MainTabBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarView.swift; sourceTree = "<group>"; };
-		5A3586592ED995B8003E225F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5A3586592ED995B8003E225F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserLogInView.swift; sourceTree = "<group>"; };
+		5A43C4A72EDA6D03003C255E /* constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = constants.swift; sourceTree = "<group>"; };
+		5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationCodeView.swift; sourceTree = "<group>"; };
+		5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
+		5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAndAppleSignin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,13 +76,14 @@
 		5A35863F2ED99499003E225F /* InstaPlay */ = {
 			isa = PBXGroup;
 			children = (
-				5A3586592ED995B8003E225F /* Info.plist */,
 				5A35863C2ED99499003E225F /* ContentView.swift */,
 				5A35863D2ED99499003E225F /* InstaPlayApp.swift */,
+				5A43C4A92EDA6D03003C255E /* Managers */,
 				5A3586512ED994EE003E225F /* Core */,
 				5A35863B2ED99499003E225F /* Assets.xcassets */,
 				5A35863E2ED99499003E225F /* SportsAssets.xcassets */,
 				5A3586442ED994C5003E225F /* instaPlayLaunchScreen.gif */,
+				5A3586592ED995B8003E225F /* Info.plist */,
 			);
 			path = InstaPlay;
 			sourceTree = "<group>";
@@ -86,6 +99,8 @@
 		5A3586482ED994EE003E225F /* Auth */ = {
 			isa = PBXGroup;
 			children = (
+				5A5B1D4A2EDB87DD007FCDEC /* UserLogIn */,
+				5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */,
 			);
 			path = Auth;
 			sourceTree = "<group>";
@@ -133,6 +148,25 @@
 				5A35864E2ED994EE003E225F /* MoreView */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		5A43C4A92EDA6D03003C255E /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				5A43C4A72EDA6D03003C255E /* constants.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		5A5B1D4A2EDB87DD007FCDEC /* UserLogIn */ = {
+			isa = PBXGroup;
+			children = (
+				5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */,
+				5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */,
+				5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */,
+				5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */,
+			);
+			path = UserLogIn;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -210,11 +244,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A3586402ED99499003E225F /* ContentView.swift in Sources */,
+				5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */,
+				5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */,
 				5A3586522ED994EE003E225F /* BookingView.swift in Sources */,
 				5A3586532ED994EE003E225F /* MainTabBarView.swift in Sources */,
+				5A5B1D492EDB8120007FCDEC /* VerificationCodeView.swift in Sources */,
+				5A5B1D4E2EDB891B007FCDEC /* LoginView.swift in Sources */,
 				5A3586542ED994EE003E225F /* HomeView.swift in Sources */,
 				5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */,
 				5A3586562ED994EE003E225F /* MoreView.swift in Sources */,
+				5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */,
+				5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */,
 				5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
