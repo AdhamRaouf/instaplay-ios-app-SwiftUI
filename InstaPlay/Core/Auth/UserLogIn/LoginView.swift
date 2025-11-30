@@ -94,11 +94,11 @@ struct LoginView: View {
                     print("Send OTP for \(usePhone ? "phone" : "email") -> \(email)")
                 } label: {
                     Text("SEND OTP")
-                        .defultButton(geo: geo)
+                        .defultButton(geo: geo, isButtonEnabled: !isSendEnabled)
+
                 }
                 .buttonStyle(PressableButtonStyle())
                 .disabled(!isSendEnabled)
-                .opacity(isSendEnabled ? 1 : 0.6)
 
               
 

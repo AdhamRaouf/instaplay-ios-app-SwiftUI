@@ -24,14 +24,14 @@ struct constants {
 
 
 extension Text {
-    func defultButton(geo: GeometryProxy) -> some View {
+    func defultButton(geo: GeometryProxy, isButtonEnabled: Bool) -> some View {
         self
             .padding()
             .padding(.horizontal)
             .frame(width: geo.size.width / 1.2, height: 45)
-            .background(Color(constants.customGreenColor))
+            .background(Color(isButtonEnabled ? .systemGray4 : constants.customGreenColor))
             .clipShape(.rect(cornerRadius: 50))
-            .foregroundStyle(.white)
+            .foregroundStyle(isButtonEnabled ? .gray : .white)
     }
 }
 
