@@ -24,6 +24,7 @@
 		5A5B1D4E2EDB891B007FCDEC /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */; };
 		5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */; };
 		5A5B1D532EDB9C3C007FCDEC /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 5A5B1D522EDB9C3C007FCDEC /* IQKeyboardManagerSwift */; };
+		5A5B1D562EDBD6C9007FCDEC /* OTPTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 		5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
 		5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAndAppleSignin.swift; sourceTree = "<group>"; };
+		5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPTextField.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,7 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				5A5B1D4A2EDB87DD007FCDEC /* UserLogIn */,
-				5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */,
+				5A5B1D542EDBD6A5007FCDEC /* VerificationCode */,
 			);
 			path = Auth;
 			sourceTree = "<group>";
@@ -169,6 +171,15 @@
 				5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */,
 			);
 			path = UserLogIn;
+			sourceTree = "<group>";
+		};
+		5A5B1D542EDBD6A5007FCDEC /* VerificationCode */ = {
+			isa = PBXGroup;
+			children = (
+				5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */,
+				5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */,
+			);
+			path = VerificationCode;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -250,6 +261,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A3586402ED99499003E225F /* ContentView.swift in Sources */,
+				5A5B1D562EDBD6C9007FCDEC /* OTPTextField.swift in Sources */,
 				5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */,
 				5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */,
 				5A3586522ED994EE003E225F /* BookingView.swift in Sources */,
