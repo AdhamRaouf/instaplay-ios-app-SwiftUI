@@ -2,11 +2,16 @@
 //  VerificationCodeView.swift
 //  InstaPlay
 //
-//  Created by Adham Raouf on 29/11/2025.
+//  Created by Adham Raouf on 30/11/2025.
 //
 
 import SwiftUI
-import Combine
+
+
+struct VerificationRoute: Hashable {
+    let email: String
+    let usePhone: Bool
+}
 
 
 struct VerificationCodeView: View {
@@ -14,25 +19,127 @@ struct VerificationCodeView: View {
     let isChecked: Bool
     let usePhone: Bool
     
+    @State private var otp: String = ""
+    private let maxDigits = 6
+    
+    // Timer state (start at 1:30 = 90s)
+    @State private var starterSeconds: Int = 10
+    @State private var remainingSeconds: Int = 5
+    @State private var timer: Timer? = nil
+    
+
+    @State private var hasSubmitted: Bool = false
+    
+    
     var body: some View {
-        VStack {
-            OTPTextField()
-        }
-        .navigationTitle(
-            Text(usePhone ? "Verify your Mobile number" : "Verify your Email adress"))
+            GeometryReader { geo in
+                VStack(alignment: .center, spacing: 12 ) {
+                    
+                    OTPTextField(otp: $otp, maxDigits: maxDigits, geo: geo)
+                    
+                    Button {
+                        print("Verify OTP: \(otp) for \(email)")
+                        submitAndNavigate()
+                        
+                        
+                    } label: {
+                        Text("VERIFY NOW")
+                            .defultButton(geo: geo, isButtonEnabled: !(otp.count == maxDigits))
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .disabled(otp.count != maxDigits)
+                    
+                    
+                    Text("Didn't get OTP code? \(formattedTime(remainingSeconds))")
+                        .font(.system(size: 14, weight: .regular))
+                        .foregroundColor(.black)
+                    
+                    Button {
+                        resendOTP()
+                        
+                    } label: {
+                        Text("RESEND OTP")
+                            .defultButton(geo: geo, isButtonEnabled: !(remainingSeconds == 0))
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .disabled(remainingSeconds > 0)
+                }
+                .onAppear {
+                    startTimerIfNeeded()
+                }
+                .onDisappear {
+                    stopTimer()
+                }
+                .onChange(of: otp) { oldValue, newValue in
+                    if newValue.count >= maxDigits && !hasSubmitted {
+                        // small async hop to let UI update before navigating
+                        DispatchQueue.main.async {
+                            submitAndNavigate()
+                        }
+                    }
+                }
+            }
         
-        .padding()
     }
+    
+    
+    private func submitAndNavigate() {
+        guard otp.count >= maxDigits, !hasSubmitted else { return }
+        hasSubmitted = true
+        // perform verification logic here if needed, then navigate
+    }
+    
+    
+    private func startTimerIfNeeded() {
+        // If there is already remaining time (>0) continue counting, otherwise start only if we want initial timer
+        if remainingSeconds > 0 {
+            startTimer()
+        }
+    }
+    
+    private func startTimer() {
+        stopTimer()
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
+            if remainingSeconds > 0 {
+                remainingSeconds -= 1
+            } else {
+                stopTimer()
+            }
+        }
+        // Ensure timer fires during runloop common modes (so it works while UI interacting)
+        RunLoop.current.add(timer!, forMode: .common)
+    }
+    
+    private func stopTimer() {
+        timer?.invalidate()
+        timer = nil
+    }
+    
+    private func addTime(_ seconds: Int) {
+        remainingSeconds = seconds + starterSeconds
+        starterSeconds = starterSeconds + seconds
+        startTimer()
+    }
+    
+    private func resendOTP() {
+        // Your resend network call / logic here...
+        print("Resend OTP requested for \(email)")
+        // Add 60 seconds and restart timer
+        addTime(5)
+    }
+    
+    private func formattedTime(_ seconds: Int) -> String {
+        let s = max(0, seconds)
+        let minutes = s / 60
+        let secs = s % 60
+        return String(format: "%02d:%02d", minutes, secs)
+    }
+    
+    
     
     
 }
 
-
-
-
-
-
-
 #Preview {
-    VerificationCodeView(email: "hbh@gmail.com", isChecked: true, usePhone: true)
+    VerificationCodeView(email: "wfsf", isChecked: true, usePhone: true)
 }

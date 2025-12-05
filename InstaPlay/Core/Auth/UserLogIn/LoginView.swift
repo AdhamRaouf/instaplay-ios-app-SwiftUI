@@ -12,19 +12,20 @@ struct LoginView: View {
     @State private var isChecked: Bool = false
     @State private var usePhone: Bool = false
     @State private var goToVerification = false
-
+    
     var geo: GeometryProxy
     
     
+    
     private var isSendEnabled: Bool {
-           if usePhone {
-               // Count digits only
-               let digits = phoneDigits(from: email)
-               return digits.count == 11
-           } else {
-               return isValidEmail(email)
-           }
-       }
+        if usePhone {
+            // Count digits only
+            let digits = phoneDigits(from: email)
+            return digits.count == 11
+        } else {
+            return isValidEmail(email)
+        }
+    }
     
     
     var body: some View {
@@ -54,11 +55,11 @@ struct LoginView: View {
                             .scaledToFill()
                             .frame(width: 25, height: 25)
                             .padding(.leading)
-
+                        
                     }
                     
                     
-                 
+                    
                     
                     Color(.gray)
                         .frame(width: 1, height: 20)
@@ -70,23 +71,23 @@ struct LoginView: View {
                         .disableAutocorrection(true)
                         .padding(.vertical, 15)
                         .onChange(of: email) { oldValue, newValue in
-                                              // If we are in phone mode, keep only digits
-                                              if usePhone {
-                                                  let filtered = phoneDigits(from: newValue)
-                                                  if filtered != newValue {
-                                                      // update with only digits
-                                                      email = filtered
-                                                  }
-                                                  // also limit to 11 characters (optional)
-                                                  if email.count > 11 {
-                                                      email = String(email.prefix(11))
-                                                  }
-                                              }
-                                          }
+                            // If we are in phone mode, keep only digits
+                            if usePhone {
+                                let filtered = phoneDigits(from: newValue)
+                                if filtered != newValue {
+                                    // update with only digits
+                                    email = filtered
+                                }
+                                // also limit to 11 characters (optional)
+                                if email.count > 11 {
+                                    email = String(email.prefix(11))
+                                }
+                            }
+                        }
                 }
                 .background(RoundedRectangle(cornerRadius: 10).stroke(Color(.black).opacity(0.3), lineWidth: 1))
                 .padding(.horizontal, 15)
-
+                
                 
                 Button {
                     goToVerification = true
@@ -95,16 +96,16 @@ struct LoginView: View {
                 } label: {
                     Text("SEND OTP")
                         .defultButton(geo: geo, isButtonEnabled: !isSendEnabled)
-
+                    
                 }
                 .buttonStyle(PressableButtonStyle())
                 .disabled(!isSendEnabled)
-
-              
-
-
                 
-
+                
+                
+                
+                
+                
                 HStack(spacing: 10) {
                     Button {
                         isChecked.toggle()
@@ -115,57 +116,52 @@ struct LoginView: View {
                             .foregroundColor(.customGreen)
                     }
                     .buttonStyle(PressableButtonStyle())
-
-
+                    
+                    
                     Text("I agree to receive updates over WhatsApp")
                         .font(.system(size: 14))
                         .foregroundColor(.black)
-
+                    
                     Spacer()
                 }
                 .padding(.horizontal, 15)
                 .padding(.top, 5)
-
+                
                 TermsOfServiceView()
-                       .padding(.horizontal, 20)
-                       .padding(.top, 8)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
                 
                 
-                                
+                
                 GoogleAndAppleSignin(isPhoneMode: $usePhone, email: $email)
-
+                
                 
                 Spacer()
             }
-            .navigationDestination(isPresented: $goToVerification) {
-                VerificationCodeView(
-                    email: email,
-                    isChecked: isChecked,
-                    usePhone: usePhone
-                )
-            }
-
+            
             .padding()
+    
+            
             
         }
     }
     
     
     private func phoneDigits(from string: String) -> String {
-           let filtered = string.filter { "0123456789".contains($0) }
-           return filtered
-       }
-
-       private func isValidEmail(_ input: String) -> Bool {
-           // quick fail for empty
-           let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
-           guard !trimmed.isEmpty else { return false }
-
-           // basic RFC-ish email regex (not exhaustive)
-           let pattern = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
-           let predicate = NSPredicate(format: "SELF MATCHES %@", pattern)
-           return predicate.evaluate(with: trimmed)
-       }
+        let filtered = string.filter { "0123456789".contains($0) }
+        return filtered
+    }
+    
+    private func isValidEmail(_ input: String) -> Bool {
+        // quick fail for empty
+        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        
+        // basic RFC-ish email regex (not exhaustive)
+        let pattern = #"^[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#
+        let predicate = NSPredicate(format: "SELF MATCHES %@", pattern)
+        return predicate.evaluate(with: trimmed)
+    }
     
 }
 
@@ -178,15 +174,15 @@ struct LoginView: View {
 struct TermsOfServiceView: View {
     let termsURL = URL(string: "https://www.example.com/terms")!
     let privacyURL = URL(string: "https://www.example.com/privacy")!
-
+    
     @Environment(\.openURL) private var openURL
-
+    
     private var font: Font {
         UIDevice.current.userInterfaceIdiom == .pad
         ? .system(size: 45, weight: .regular)
         : .system(size: 13.5, weight: .regular)
     }
-
+    
     var body: some View {
         VStack(spacing: 6) {
             Text("By signing up, you agreed to the")
@@ -198,11 +194,11 @@ struct TermsOfServiceView: View {
                         .underline()
                 }
                 .buttonStyle(PressableButtonStyle())
-
-
+                
+                
                 Text("and")
                     .font(font)
-
+                
                 Button(action: { openURL(privacyURL) }) {
                     Text("Privacy Policy")
                         .font(font)
@@ -219,8 +215,8 @@ struct TermsOfServiceView: View {
 
 
 
-#Preview {
-    GeometryReader { geo in
-        LoginView(geo: geo)
-    }
-}
+//#Preview {
+//    GeometryReader { geo in
+//        LoginView(geo: geo)
+//    }
+//}

@@ -20,8 +20,9 @@ struct InstaPlayApp: App {
     
     var body: some Scene {
         WindowGroup {
-            VerificationCodeView(email: "", isChecked: true, usePhone: true)
-//                .ignoresSafeArea(.all)
+//            VerificationCodeView(email: "01221433106", isChecked: true, usePhone: true)
+            UserLogInView()
+//                .ignoresSafeArea()
         }
     }
 }

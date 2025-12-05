@@ -8,8 +8,8 @@
 import SwiftUI
 
 struct UserLogInView: View {
+
     var body: some View {
-        NavigationStack {
             GeometryReader { geo in
                 VStack(spacing: -50) {
                     
@@ -19,7 +19,6 @@ struct UserLogInView: View {
                 }
             }
             .ignoresSafeArea()
-        }
     }
 }
 

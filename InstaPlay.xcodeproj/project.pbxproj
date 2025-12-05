@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5A101A3F2EDC533300D56505 /* VerificationCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A101A3E2EDC533300D56505 /* VerificationCodeView.swift */; };
 		5A3586402ED99499003E225F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35863C2ED99499003E225F /* ContentView.swift */; };
 		5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35863D2ED99499003E225F /* InstaPlayApp.swift */; };
 		5A3586422ED99499003E225F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A35863B2ED99499003E225F /* Assets.xcassets */; };
@@ -19,15 +20,20 @@
 		5A3586562ED994EE003E225F /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35864D2ED994EE003E225F /* MoreView.swift */; };
 		5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */; };
 		5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A43C4A72EDA6D03003C255E /* constants.swift */; };
-		5A5B1D492EDB8120007FCDEC /* VerificationCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */; };
 		5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */; };
 		5A5B1D4E2EDB891B007FCDEC /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */; };
 		5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */; };
 		5A5B1D532EDB9C3C007FCDEC /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 5A5B1D522EDB9C3C007FCDEC /* IQKeyboardManagerSwift */; };
 		5A5B1D562EDBD6C9007FCDEC /* OTPTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */; };
+		5A6B26A22EE2C6B00090AAD5 /* SelectSportFooterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6B26A12EE2C6B00090AAD5 /* SelectSportFooterView.swift */; };
+		5A9B110F2EDD0C7F007361AB /* UserInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B110E2EDD0C7F007361AB /* UserInfoView.swift */; };
+		5A9B11122EDD566B007361AB /* MaterialOutlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */; };
+		5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11152EDD5719007361AB /* SelectSportView.swift */; };
+		5A9B11182EDD5E45007361AB /* SelectSportHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5A101A3E2EDC533300D56505 /* VerificationCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationCodeView.swift; sourceTree = "<group>"; };
 		5A35862B2ED99400003E225F /* InstaPlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstaPlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A35863B2ED99499003E225F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5A35863C2ED99499003E225F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -42,11 +48,15 @@
 		5A3586592ED995B8003E225F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserLogInView.swift; sourceTree = "<group>"; };
 		5A43C4A72EDA6D03003C255E /* constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = constants.swift; sourceTree = "<group>"; };
-		5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationCodeView.swift; sourceTree = "<group>"; };
 		5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
 		5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAndAppleSignin.swift; sourceTree = "<group>"; };
 		5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPTextField.swift; sourceTree = "<group>"; };
+		5A6B26A12EE2C6B00090AAD5 /* SelectSportFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportFooterView.swift; sourceTree = "<group>"; };
+		5A9B110E2EDD0C7F007361AB /* UserInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfoView.swift; sourceTree = "<group>"; };
+		5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialOutlinedTextField.swift; sourceTree = "<group>"; };
+		5A9B11152EDD5719007361AB /* SelectSportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportView.swift; sourceTree = "<group>"; };
+		5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportHeaderView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -82,6 +92,7 @@
 			children = (
 				5A35863C2ED99499003E225F /* ContentView.swift */,
 				5A35863D2ED99499003E225F /* InstaPlayApp.swift */,
+				5A9B11102EDD5554007361AB /* Extensions */,
 				5A43C4A92EDA6D03003C255E /* Managers */,
 				5A3586512ED994EE003E225F /* Core */,
 				5A35863B2ED99499003E225F /* Assets.xcassets */,
@@ -105,6 +116,8 @@
 			children = (
 				5A5B1D4A2EDB87DD007FCDEC /* UserLogIn */,
 				5A5B1D542EDBD6A5007FCDEC /* VerificationCode */,
+				5A9B110D2EDD0C3A007361AB /* UserInfo */,
+				5A9B11142EDD56EB007361AB /* SportSelectionOnBoarded */,
 			);
 			path = Auth;
 			sourceTree = "<group>";
@@ -176,10 +189,36 @@
 		5A5B1D542EDBD6A5007FCDEC /* VerificationCode */ = {
 			isa = PBXGroup;
 			children = (
-				5A5B1D482EDB8120007FCDEC /* VerificationCodeView.swift */,
+				5A101A3E2EDC533300D56505 /* VerificationCodeView.swift */,
 				5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */,
 			);
 			path = VerificationCode;
+			sourceTree = "<group>";
+		};
+		5A9B110D2EDD0C3A007361AB /* UserInfo */ = {
+			isa = PBXGroup;
+			children = (
+				5A9B110E2EDD0C7F007361AB /* UserInfoView.swift */,
+			);
+			path = UserInfo;
+			sourceTree = "<group>";
+		};
+		5A9B11102EDD5554007361AB /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		5A9B11142EDD56EB007361AB /* SportSelectionOnBoarded */ = {
+			isa = PBXGroup;
+			children = (
+				5A9B11152EDD5719007361AB /* SelectSportView.swift */,
+				5A6B26A12EE2C6B00090AAD5 /* SelectSportFooterView.swift */,
+				5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */,
+			);
+			path = SportSelectionOnBoarded;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -260,19 +299,24 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A6B26A22EE2C6B00090AAD5 /* SelectSportFooterView.swift in Sources */,
+				5A101A3F2EDC533300D56505 /* VerificationCodeView.swift in Sources */,
 				5A3586402ED99499003E225F /* ContentView.swift in Sources */,
 				5A5B1D562EDBD6C9007FCDEC /* OTPTextField.swift in Sources */,
 				5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */,
 				5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */,
 				5A3586522ED994EE003E225F /* BookingView.swift in Sources */,
+				5A9B11122EDD566B007361AB /* MaterialOutlinedTextField.swift in Sources */,
 				5A3586532ED994EE003E225F /* MainTabBarView.swift in Sources */,
-				5A5B1D492EDB8120007FCDEC /* VerificationCodeView.swift in Sources */,
+				5A9B11182EDD5E45007361AB /* SelectSportHeaderView.swift in Sources */,
 				5A5B1D4E2EDB891B007FCDEC /* LoginView.swift in Sources */,
 				5A3586542ED994EE003E225F /* HomeView.swift in Sources */,
+				5A9B110F2EDD0C7F007361AB /* UserInfoView.swift in Sources */,
 				5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */,
 				5A3586562ED994EE003E225F /* MoreView.swift in Sources */,
 				5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */,
 				5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */,
+				5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */,
 				5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
