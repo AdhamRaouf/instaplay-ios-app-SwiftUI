@@ -35,11 +35,13 @@ struct SportSelectionView: View {
                             }
                         }
                         .listRowInsets(EdgeInsets())
+                        .listRowSeparatorTint(Color(.white))
                     }
                 }
             }
             .listStyle(PlainListStyle())
             .onAppear(perform: loadMock)
+
             
             Button {
                 
@@ -70,6 +72,7 @@ struct SportSelectionView: View {
             
         }
         .background(Color.white)
+
         
         
     }

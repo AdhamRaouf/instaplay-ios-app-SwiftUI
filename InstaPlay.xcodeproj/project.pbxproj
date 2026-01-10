@@ -116,8 +116,6 @@
 			children = (
 				5A5B1D4A2EDB87DD007FCDEC /* UserLogIn */,
 				5A5B1D542EDBD6A5007FCDEC /* VerificationCode */,
-				5A9B110D2EDD0C3A007361AB /* UserInfo */,
-				5A9B11142EDD56EB007361AB /* SportSelectionOnBoarded */,
 			);
 			path = Auth;
 			sourceTree = "<group>";
@@ -157,6 +155,7 @@
 			isa = PBXGroup;
 			children = (
 				5A3586482ED994EE003E225F /* Auth */,
+				5A9194612EE986F700D57DA1 /* OnBoarding */,
 				5A35864F2ED994EE003E225F /* VerificationView */,
 				5A3586502ED994EE003E225F /* MainTabBarView.swift */,
 				5A35864C2ED994EE003E225F /* HomeView */,
@@ -193,6 +192,15 @@
 				5A5B1D552EDBD6C9007FCDEC /* OTPTextField.swift */,
 			);
 			path = VerificationCode;
+			sourceTree = "<group>";
+		};
+		5A9194612EE986F700D57DA1 /* OnBoarding */ = {
+			isa = PBXGroup;
+			children = (
+				5A9B110D2EDD0C3A007361AB /* UserInfo */,
+				5A9B11142EDD56EB007361AB /* SportSelectionOnBoarded */,
+			);
+			path = OnBoarding;
 			sourceTree = "<group>";
 		};
 		5A9B110D2EDD0C3A007361AB /* UserInfo */ = {
