@@ -30,6 +30,7 @@
 		5A9B11122EDD566B007361AB /* MaterialOutlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */; };
 		5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11152EDD5719007361AB /* SelectSportView.swift */; };
 		5A9B11182EDD5E45007361AB /* SelectSportHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */; };
+		5ADA344C2F16309F0034417E /* SetLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ADA344B2F16309F0034417E /* SetLocationView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +58,7 @@
 		5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialOutlinedTextField.swift; sourceTree = "<group>"; };
 		5A9B11152EDD5719007361AB /* SelectSportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportView.swift; sourceTree = "<group>"; };
 		5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportHeaderView.swift; sourceTree = "<group>"; };
+		5ADA344B2F16309F0034417E /* SetLocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetLocationView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -199,6 +201,7 @@
 			children = (
 				5A9B110D2EDD0C3A007361AB /* UserInfo */,
 				5A9B11142EDD56EB007361AB /* SportSelectionOnBoarded */,
+				5ADA344A2F162F8B0034417E /* SetLocation */,
 			);
 			path = OnBoarding;
 			sourceTree = "<group>";
@@ -227,6 +230,14 @@
 				5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */,
 			);
 			path = SportSelectionOnBoarded;
+			sourceTree = "<group>";
+		};
+		5ADA344A2F162F8B0034417E /* SetLocation */ = {
+			isa = PBXGroup;
+			children = (
+				5ADA344B2F16309F0034417E /* SetLocationView.swift */,
+			);
+			path = SetLocation;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -323,6 +334,7 @@
 				5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */,
 				5A3586562ED994EE003E225F /* MoreView.swift in Sources */,
 				5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */,
+				5ADA344C2F16309F0034417E /* SetLocationView.swift in Sources */,
 				5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */,
 				5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */,
 				5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */,

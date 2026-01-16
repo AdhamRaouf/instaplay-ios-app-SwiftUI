@@ -23,8 +23,9 @@ struct InstaPlayApp: App {
 //            VerificationCodeView(email: "01221433106", isChecked: true, usePhone: true)
 //            UserLogInView()
 //                .ignoresSafeArea()
-            SelectSportView()
-                .ignoresSafeArea()
+//            SelectSportView()
+            SetLocationView()
+//                .ignoresSafeArea()
         }
     }
 }
