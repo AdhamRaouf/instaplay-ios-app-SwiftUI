@@ -31,6 +31,7 @@
 		5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11152EDD5719007361AB /* SelectSportView.swift */; };
 		5A9B11182EDD5E45007361AB /* SelectSportHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */; };
 		5ADA344C2F16309F0034417E /* SetLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ADA344B2F16309F0034417E /* SetLocationView.swift */; };
+		5AEA90302F1C5E5000CBC1BC /* PhotoSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEA902F2F1C5E5000CBC1BC /* PhotoSetting.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -59,6 +60,7 @@
 		5A9B11152EDD5719007361AB /* SelectSportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportView.swift; sourceTree = "<group>"; };
 		5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportHeaderView.swift; sourceTree = "<group>"; };
 		5ADA344B2F16309F0034417E /* SetLocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetLocationView.swift; sourceTree = "<group>"; };
+		5AEA902F2F1C5E5000CBC1BC /* PhotoSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSetting.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -202,6 +204,7 @@
 				5A9B110D2EDD0C3A007361AB /* UserInfo */,
 				5A9B11142EDD56EB007361AB /* SportSelectionOnBoarded */,
 				5ADA344A2F162F8B0034417E /* SetLocation */,
+				5AEA902E2F1C5D4100CBC1BC /* SetAvatar */,
 			);
 			path = OnBoarding;
 			sourceTree = "<group>";
@@ -238,6 +241,14 @@
 				5ADA344B2F16309F0034417E /* SetLocationView.swift */,
 			);
 			path = SetLocation;
+			sourceTree = "<group>";
+		};
+		5AEA902E2F1C5D4100CBC1BC /* SetAvatar */ = {
+			isa = PBXGroup;
+			children = (
+				5AEA902F2F1C5E5000CBC1BC /* PhotoSetting.swift */,
+			);
+			path = SetAvatar;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -333,6 +344,7 @@
 				5A9B110F2EDD0C7F007361AB /* UserInfoView.swift in Sources */,
 				5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */,
 				5A3586562ED994EE003E225F /* MoreView.swift in Sources */,
+				5AEA90302F1C5E5000CBC1BC /* PhotoSetting.swift in Sources */,
 				5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */,
 				5ADA344C2F16309F0034417E /* SetLocationView.swift in Sources */,
 				5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */,

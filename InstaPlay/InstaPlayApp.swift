@@ -24,7 +24,7 @@ struct InstaPlayApp: App {
 //            UserLogInView()
 //                .ignoresSafeArea()
 //            SelectSportView()
-            SetLocationView()
+            PhotoSetting()
 //                .ignoresSafeArea()
         }
     }

@@ -305,7 +305,6 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     // ✅ iOS 26+ MapKit reverse geocoding
     private func reverseGeocodeWithMapKit(_ location: CLLocation) {
-//        let request = MKReverseGeocodingRequest(location: location)
 
         Task {
             do {
@@ -314,14 +313,14 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
                 guard let placemark = mapItems?.first?.placemark else { return }
 
-                let address = [
-                    placemark.name,
-                    placemark.locality,
-                    placemark.administrativeArea,
-                    placemark.country
-                ]
-                .compactMap { $0 }
-                .joined(separator: ", ")
+//                let address = [
+//                    placemark.name,
+//                    placemark.locality,
+//                    placemark.administrativeArea,
+//                    placemark.country
+//                ]
+//                .compactMap { $0 }
+//                .joined(separator: ", ")
 
                 
                 let viewedAddress = [
