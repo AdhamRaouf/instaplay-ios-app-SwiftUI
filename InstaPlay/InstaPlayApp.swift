@@ -38,7 +38,6 @@ final class MockIntrospectionService: IntrospectionService {
     func fetchIntrospection(completion: @escaping (Introspection?) -> Void) {
         // Simulate network delay
         
-        print("7ammmoooo2")
 
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
             
@@ -104,7 +103,6 @@ enum AppFlow: Hashable {
  
      
      private func fetchIntrospection() {
-         print("7ammmoooo1")
 
           introspectionService.fetchIntrospection { [weak self] introspection in
               DispatchQueue.main.async {
