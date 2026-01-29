@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct UserLogInView: View {
+    
+    @EnvironmentObject var router: AppRouterViewModel
+
 
     var body: some View {
             GeometryReader { geo in
@@ -15,7 +18,7 @@ struct UserLogInView: View {
                     
                     LogoView(geo: geo)
                     
-                    LoginView(geo: geo)
+                    LoginView(router: router, geo: geo)
                 }
             }
             .ignoresSafeArea()

@@ -9,71 +9,6 @@ import SwiftUI
 import PhotosUI
 
 
-//struct PhotoSetting: View {
-//    private let avatars = ["BOY", "BOY_CHILD", "GIRL", "GIRL_CHILD", "GIRL_WITH_HIJAB"]
-//    @State var selectedAvatar: String = "BOY"
-//    var body: some View {
-//        GeometryReader { geo in
-//            VStack(spacing: 50) {
-//                Text("Final Step , Set your Avatar")
-//                    .padding(.top)
-//                    .font(.title2)
-//
-//                Image(selectedAvatar)
-//                    .resizable()
-//                    .scaledToFit()
-//                    .frame(width: selectedAvatar == "BOY" ? geo.size.width / 5 : geo.size.width / 6 ,
-//                           height: selectedAvatar == "BOY" ? 100 : 80)
-//
-//
-//
-//                HStack(alignment: .center) {
-//                    Spacer()
-//                    ForEach(avatars, id: \.self) { avatar in
-//                        if avatar == "BOY" {
-//                            Image(avatar)
-//                                .resizable()
-//                                .scaledToFit()
-//                                .frame(width: geo.size.width / 5, height: 100)
-//
-//                        } else {
-//                            Image(avatar)
-//                                .resizable()
-//                                .scaledToFit()
-//                                .frame(width: geo.size.width / 6, height: 80)
-//                        }
-//                    }
-//                    Spacer()
-//                }
-//
-//
-//                Text("OR")
-//                    .padding()
-//                    .bold()
-//                    .font(.title3)
-//
-//                Button {
-//
-//                } label: {
-//                    Text("Upload Photo".uppercased())
-//                        .font(.title3)
-//                        .defultButton(geo: geo, isButtonEnabled: false)
-//
-//                }
-//                .buttonStyle(PressableButtonStyle())
-//
-//
-//
-//
-//            }
-//        }
-//
-//
-//    }
-//}
-
-
-
 
 struct PhotoSetting: View {
     private let avatars = ["BOY", "BOY_CHILD", "GIRL", "GIRL_CHILD", "GIRL_WITH_HIJAB"]
@@ -83,7 +18,8 @@ struct PhotoSetting: View {
     @State private var selectedImage: UIImage? = nil
     @State private var pickedItem: PhotosPickerItem? = nil
     @State private var imageLoadingTask: Task<Void, Never>? = nil
-    
+    @ObservedObject var router: AppRouterViewModel
+
     
     var body: some View {
         GeometryReader { geo in
@@ -164,7 +100,7 @@ struct PhotoSetting: View {
                 ) {
                     Text("UPLOAD PHOTO")
                         .font(.title3)
-                        .defultButton(geo: geo, isButtonEnabled: false)
+                        .defultButton(geo: geo, isButtonEnabled: false, widthP: 1.2)
                 }
                 .onChange(of: pickedItem) { _, newItem in
                     guard let newItem else { return }
@@ -182,7 +118,18 @@ struct PhotoSetting: View {
                         }
                     }
                 }
+                
+                Button {
+                    router.push(.main)
+                } label: {
+                    Text("DONE")
+                        .font(.title3)
+                        .defultButton(geo: geo, isButtonEnabled: false, widthP: 1.2)
+
+                }
+
             }
+            
         }
     }
 }
@@ -191,6 +138,6 @@ struct PhotoSetting: View {
 
 
 
-#Preview {
-    PhotoSetting()
-}
+//#Preview {
+//    PhotoSetting()
+//}

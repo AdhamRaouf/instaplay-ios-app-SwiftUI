@@ -13,7 +13,6 @@ struct HomeView: View {
             Text("Home")
                 .font(.largeTitle)
                 .padding()
-            Spacer()
         }
     }
 }

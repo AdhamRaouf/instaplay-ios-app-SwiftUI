@@ -30,6 +30,8 @@ struct VerificationCodeView: View {
 
     @State private var hasSubmitted: Bool = false
     
+    @ObservedObject var router: AppRouterViewModel
+
     
     var body: some View {
             GeometryReader { geo in
@@ -44,7 +46,7 @@ struct VerificationCodeView: View {
                         
                     } label: {
                         Text("VERIFY NOW")
-                            .defultButton(geo: geo, isButtonEnabled: !(otp.count == maxDigits))
+                            .defultButton(geo: geo, isButtonEnabled: !(otp.count == maxDigits), widthP: 1.2)
                     }
                     .buttonStyle(PressableButtonStyle())
                     .disabled(otp.count != maxDigits)
@@ -59,7 +61,7 @@ struct VerificationCodeView: View {
                         
                     } label: {
                         Text("RESEND OTP")
-                            .defultButton(geo: geo, isButtonEnabled: !(remainingSeconds == 0))
+                            .defultButton(geo: geo, isButtonEnabled: !(remainingSeconds == 0), widthP: 1.2)
                     }
                     .buttonStyle(PressableButtonStyle())
                     .disabled(remainingSeconds > 0)
@@ -87,6 +89,8 @@ struct VerificationCodeView: View {
         guard otp.count >= maxDigits, !hasSubmitted else { return }
         hasSubmitted = true
         // perform verification logic here if needed, then navigate
+        router.push(.userInfo)
+
     }
     
     
@@ -140,6 +144,6 @@ struct VerificationCodeView: View {
     
 }
 
-#Preview {
-    VerificationCodeView(email: "wfsf", isChecked: true, usePhone: true)
-}
+//#Preview {
+//    VerificationCodeView(email: "wfsf", isChecked: true, usePhone: true)
+//}

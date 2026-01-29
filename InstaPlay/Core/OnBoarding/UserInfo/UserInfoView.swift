@@ -23,6 +23,8 @@ struct UserInfoView: View {
     let emailORphone: String
     let usePhone: Bool
     
+    @ObservedObject var router: AppRouterViewModel
+
     @State private var UserInfo: User = User(FirstName: "", LastName: "", Email: "", PhoneNumber: "")
     
 
@@ -105,9 +107,12 @@ struct UserInfoView: View {
                     
                     Button {
                         print("PROCEED tapped!")
+                        
+                        router.push(.selectSport)
+
                     } label: {
                         Text("PROCEED")
-                            .defultButton(geo: geo, isButtonEnabled: !isProceedEnabled)
+                            .defultButton(geo: geo, isButtonEnabled: !isProceedEnabled, widthP: 1.2)
                         
                     }
                     .buttonStyle(PressableButtonStyle())
@@ -131,9 +136,9 @@ struct UserInfoView: View {
 }
 
 
-#Preview {
-    UserInfoView(emailORphone: "01221433106", usePhone: true)
-}
+//#Preview {
+//    UserInfoView(emailORphone: "01221433106", usePhone: true)
+//}
 
 
 

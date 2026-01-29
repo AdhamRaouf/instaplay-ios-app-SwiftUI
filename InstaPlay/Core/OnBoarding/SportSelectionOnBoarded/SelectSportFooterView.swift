@@ -19,6 +19,9 @@ struct SportSelectionView: View {
         }
     }
     
+    @ObservedObject var router: AppRouterViewModel
+
+    
     private let columns: [GridItem] = Array(repeating: GridItem(.flexible(minimum: 20, maximum: 100)), count: 4)
     
     var body: some View {
@@ -44,10 +47,11 @@ struct SportSelectionView: View {
 
             
             Button {
-                
+                router.push(.setLocation)
+
             } label: {
                 Text("Done")
-                    .defultButton(geo: geo, isButtonEnabled: false)
+                    .defultButton(geo: geo, isButtonEnabled: false, widthP: 1.2)
             }
             .padding(.bottom)
             
@@ -229,8 +233,8 @@ let mockSportsJSON = """
 }
 """
 
-#Preview {
-    GeometryReader { geo in
-        SportSelectionView(geo: geo)
-    }
-}
+//#Preview {
+//    GeometryReader { geo in
+//        SportSelectionView(geo: geo)
+//    }
+//}

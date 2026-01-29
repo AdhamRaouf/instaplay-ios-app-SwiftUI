@@ -17,11 +17,27 @@ struct SetLocationView: View {
     @State private var location: String = ""
     @StateObject private var locationManager = LocationManager()
     @StateObject private var searchVM = LocationSearchViewModel()
+    
+    @ObservedObject var router: AppRouterViewModel
 
     var body: some View {
         GeometryReader { geo in
             VStack(spacing: 8) {
                 
+                HStack {
+                    Spacer()
+                    Button {
+                        router.push(.photoSetting)
+
+                    } label: {
+                        Text("SAVE")
+                            .defultButton(geo: geo, isButtonEnabled: false, widthP: 4.1, height: 35)
+
+
+                    }
+                    .padding(.trailing)
+
+                }
                 // 🔍 Location TextField
                 HStack {
                     Color(.white)
@@ -190,92 +206,6 @@ extension LocationSearchViewModel: MKLocalSearchCompleterDelegate {
 
 
 
-//final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
-//    private let manager = CLLocationManager()
-//
-//    @Published var address: String = ""
-//
-//    
-//    override init() {
-//        super.init()
-//        manager.delegate = self
-//        manager.desiredAccuracy = kCLLocationAccuracyBest
-//    }
-//
-//    func requestLocation() {
-//        manager.requestWhenInUseAuthorization()
-//        manager.requestLocation()
-//    }
-//
-//    
-//    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-//        guard let location = locations.first else { return }
-//
-//        print("Latitude:", location.coordinate.latitude)
-//        print("Longitude:", location.coordinate.longitude)
-//
-//        reverseGeocodeWithApple(location: location)
-//    }
-//
-//    
-//
-//    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-//        print("Location error:", error.localizedDescription)
-//    }
-//    
-//    
-//    
-//    
-//    
-//    
-//    func reverseGeocodeWithApple(location: CLLocation) {
-//        let geocoder = CLGeocoder()
-//
-//        geocoder.reverseGeocodeLocation(location) { placemarks, error in
-//            if let error = error {
-//                print("Apple geocoding error:", error.localizedDescription)
-//                return
-//            }
-//
-//            guard let placemark = placemarks?.first else {
-//                print("No placemark found")
-//                return
-//            }
-//
-//            let address = [
-//                placemark.name,
-//                placemark.locality,
-//                placemark.administrativeArea,
-//                placemark.country,
-//                placemark.timeZone?.description,
-//            ]
-//            .compactMap { $0 }
-//            .joined(separator: ", ")
-//            
-//            
-//            let viewedAddress = [
-//                placemark.name,
-//            ]
-//            .compactMap { $0 }
-//            .joined(separator: ", ")
-//
-//
-//            DispatchQueue.main.async {
-//                self.address = viewedAddress
-//            }
-//
-//     
-//            print("🍏 Apple Address:", address)
-//        }
-//    }
-//
-//    
-//    
-//    
-//}
-
-
-
 @MainActor
 final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
 
@@ -342,7 +272,8 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
 
 
+//
+//#Preview {
+//    SetLocationView()
+//}
 
-#Preview {
-    SetLocationView()
-}

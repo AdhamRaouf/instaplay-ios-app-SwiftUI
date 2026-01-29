@@ -11,8 +11,8 @@ struct LoginView: View {
     @State private var email: String = ""
     @State private var isChecked: Bool = false
     @State private var usePhone: Bool = false
-    @State private var goToVerification = false
-    
+    @ObservedObject var router: AppRouterViewModel
+
     var geo: GeometryProxy
     
     
@@ -90,12 +90,11 @@ struct LoginView: View {
                 
                 
                 Button {
-                    goToVerification = true
-
+                    router.push(.VerificationCodeView)
                     print("Send OTP for \(usePhone ? "phone" : "email") -> \(email)")
                 } label: {
                     Text("SEND OTP")
-                        .defultButton(geo: geo, isButtonEnabled: !isSendEnabled)
+                        .defultButton(geo: geo, isButtonEnabled: !isSendEnabled, widthP: 1.2)
                     
                 }
                 .buttonStyle(PressableButtonStyle())
