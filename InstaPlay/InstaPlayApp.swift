@@ -79,6 +79,13 @@ enum AppFlow: Hashable {
         
      @Published var path = NavigationPath()
 
+     
+     @Published var emailOrPhone: String = ""
+     @Published var usePhone: Bool = false
+     @Published var isChecked: Bool = false
+
+     
+     
      func push(_ flow: AppFlow) {
            path.append(flow)
        }
@@ -164,33 +171,31 @@ struct RootView: View {
         case .login:
             UserLogInView()
                 .environmentObject(router)
-
                 .navigationBarBackButtonHidden(true)
 
         case .VerificationCodeView:
-            VerificationCodeView(
-                email: "wfsf",
-                isChecked: true,
-                usePhone: true, router: router
-            )
+            VerificationCodeView()
             .environmentObject(router)
 
 
         case .userInfo:
-            UserInfoView(
-                emailORphone: "01221433106",
-                usePhone: true, router: router
-            )
+            UserInfoView()
             .environmentObject(router)
+            .navigationBarBackButtonHidden(true)
+
 
 
         case .selectSport:
             SelectSportView()
                 .environmentObject(router)
+                .navigationBarBackButtonHidden(true)
+
 
         case .setLocation:
             SetLocationView(router: router)
                 .environmentObject(router)
+                .navigationBarBackButtonHidden(true)
+
 
         case .photoSetting:
             PhotoSetting(router: router)

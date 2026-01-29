@@ -15,9 +15,9 @@ struct VerificationRoute: Hashable {
 
 
 struct VerificationCodeView: View {
-    let email: String
-    let isChecked: Bool
-    let usePhone: Bool
+//    let email: String
+//    let isChecked: Bool
+//    let usePhone: Bool
     
     @State private var otp: String = ""
     private let maxDigits = 6
@@ -30,17 +30,26 @@ struct VerificationCodeView: View {
 
     @State private var hasSubmitted: Bool = false
     
-    @ObservedObject var router: AppRouterViewModel
+//    @ObservedObject var router: AppRouterViewModel
+
+    @EnvironmentObject var router: AppRouterViewModel
 
     
     var body: some View {
             GeometryReader { geo in
                 VStack(alignment: .center, spacing: 12 ) {
                     
+                    
+                    Text("Verifying:")
+                    Text(router.emailOrPhone)
+                        .font(.headline)
+
+                    
+                    
                     OTPTextField(otp: $otp, maxDigits: maxDigits, geo: geo)
                     
                     Button {
-                        print("Verify OTP: \(otp) for \(email)")
+                        print("Verify OTP: \(otp) for \(router.emailOrPhone)")
                         submitAndNavigate()
                         
                         
@@ -127,7 +136,7 @@ struct VerificationCodeView: View {
     
     private func resendOTP() {
         // Your resend network call / logic here...
-        print("Resend OTP requested for \(email)")
+        print("Resend OTP requested for \(router.emailOrPhone)")
         // Add 60 seconds and restart timer
         addTime(5)
     }

@@ -8,25 +8,36 @@
 import SwiftUI
 
 struct LoginView: View {
-    @State private var email: String = ""
-    @State private var isChecked: Bool = false
-    @State private var usePhone: Bool = false
+//    @State private var email: String = ""
+//    @State private var isChecked: Bool = false
+//    @State private var usePhone: Bool = false
     @ObservedObject var router: AppRouterViewModel
 
     var geo: GeometryProxy
     
     
     
+//    private var isSendEnabled: Bool {
+//        if usePhone {
+//            // Count digits only
+//            let digits = phoneDigits(from: email)
+//            return digits.count == 11
+//        } else {
+//            return isValidEmail(email)
+//        }
+//    }
+    
+    
+    
+    
     private var isSendEnabled: Bool {
-        if usePhone {
-            // Count digits only
-            let digits = phoneDigits(from: email)
+        if router.usePhone {
+            let digits = phoneDigits(from: router.emailOrPhone)
             return digits.count == 11
         } else {
-            return isValidEmail(email)
+            return isValidEmail(router.emailOrPhone)
         }
     }
-    
     
     var body: some View {
         ZStack {
@@ -37,7 +48,7 @@ struct LoginView: View {
             VStack(spacing: 17) {
                 
                 HStack() {
-                    Text(usePhone ? "Phone Number" : "Email ID")
+                    Text(router.usePhone ? "Phone Number" : "Email ID")
                         .padding(.top, 20)
                         .padding(.leading, 10)
                         .font(.system(size: 17, weight: .medium, design: .default))
@@ -50,7 +61,7 @@ struct LoginView: View {
                     Button {
                         
                     } label: {
-                        Image(usePhone ? "EgyptFlag" : "email")
+                        Image(router.usePhone ? "EgyptFlag" : "email")
                             .resizable()
                             .scaledToFill()
                             .frame(width: 25, height: 25)
@@ -64,23 +75,24 @@ struct LoginView: View {
                     Color(.gray)
                         .frame(width: 1, height: 20)
                     
-                    TextField(usePhone ? "01234567895" : "example@gmail,com", text: $email)
-                        .textContentType(usePhone ? .telephoneNumber : .emailAddress)
-                        .keyboardType(usePhone ? .numberPad : .emailAddress)
+//                    TextField(usePhone ? "01234567895" : "example@gmail,com", text: $email)
+                    TextField(router.usePhone ? "01234567895" : "example@gmail,com",text: $router.emailOrPhone)
+                        .textContentType(router.usePhone ? .telephoneNumber : .emailAddress)
+                        .keyboardType(router.usePhone ? .numberPad : .emailAddress)
                         .autocapitalization(.none)
                         .disableAutocorrection(true)
                         .padding(.vertical, 15)
-                        .onChange(of: email) { oldValue, newValue in
+                        .onChange(of: router.emailOrPhone) { oldValue, newValue in
                             // If we are in phone mode, keep only digits
-                            if usePhone {
+                            if router.usePhone {
                                 let filtered = phoneDigits(from: newValue)
                                 if filtered != newValue {
                                     // update with only digits
-                                    email = filtered
+                                    router.emailOrPhone = filtered
                                 }
                                 // also limit to 11 characters (optional)
-                                if email.count > 11 {
-                                    email = String(email.prefix(11))
+                                if router.emailOrPhone.count > 11 {
+                                    router.emailOrPhone = String(router.emailOrPhone.prefix(11))
                                 }
                             }
                         }
@@ -91,7 +103,7 @@ struct LoginView: View {
                 
                 Button {
                     router.push(.VerificationCodeView)
-                    print("Send OTP for \(usePhone ? "phone" : "email") -> \(email)")
+                    print("Send OTP for \(router.usePhone ? "phone" : "email") -> \(router.emailOrPhone)")
                 } label: {
                     Text("SEND OTP")
                         .defultButton(geo: geo, isButtonEnabled: !isSendEnabled, widthP: 1.2)
@@ -107,9 +119,9 @@ struct LoginView: View {
                 
                 HStack(spacing: 10) {
                     Button {
-                        isChecked.toggle()
+                        router.isChecked.toggle()
                     } label: {
-                        Image(systemName: isChecked ? "checkmark.square" : "square")
+                        Image(systemName: router.isChecked ? "checkmark.square" : "square")
                             .resizable()
                             .frame(width: 16, height: 16)
                             .foregroundColor(.customGreen)
@@ -132,7 +144,7 @@ struct LoginView: View {
                 
                 
                 
-                GoogleAndAppleSignin(isPhoneMode: $usePhone, email: $email)
+                GoogleAndAppleSignin(isPhoneMode: $router.usePhone, email: $router.emailOrPhone)
                 
                 
                 Spacer()

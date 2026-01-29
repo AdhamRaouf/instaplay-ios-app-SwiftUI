@@ -20,10 +20,10 @@ struct User {
 
 
 struct UserInfoView: View {
-    let emailORphone: String
-    let usePhone: Bool
+//    let emailORphone: String
+//    let usePhone: Bool
     
-    @ObservedObject var router: AppRouterViewModel
+    @EnvironmentObject var router: AppRouterViewModel
 
     @State private var UserInfo: User = User(FirstName: "", LastName: "", Email: "", PhoneNumber: "")
     
@@ -76,7 +76,7 @@ struct UserInfoView: View {
                         label: "Email",
                         placeholder: "",
                         keyboardType: .emailAddress,
-                        isDisabled: !usePhone
+                        isDisabled: !router.usePhone
                     )
                     
                     
@@ -88,13 +88,13 @@ struct UserInfoView: View {
                         leadingIcon: Image("EgyptFlag"),
                         keyboardType: .numberPad,
                         maxLength: requiredPhoneMaxLength,
-                        isDisabled: usePhone,
+                        isDisabled: router.usePhone,
                         
                         customButton: {
                             AnyView(
                                 Text("VERIFY")
                                     .font(.system(size: 13, weight: .semibold))
-                                    .foregroundColor(Color(usePhone ? .darkGray : constants.customGreenColor))
+                                    .foregroundColor(Color(router.usePhone ? .darkGray : constants.customGreenColor))
                             )
                         },
                         customButtonAction: {
@@ -123,10 +123,10 @@ struct UserInfoView: View {
 
                 
                 .onAppear {
-                    if usePhone {
-                        UserInfo.PhoneNumber = emailORphone
+                    if router.usePhone {
+                        UserInfo.PhoneNumber = router.emailOrPhone
                     } else {
-                        UserInfo.Email = emailORphone
+                        UserInfo.Email = router.emailOrPhone
                     }
                 }
                 
