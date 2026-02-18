@@ -102,7 +102,7 @@ struct LoginView: View {
                 
                 
                 Button {
-                    router.push(.VerificationCodeView)
+                    router.pushIntro(.VerificationCodeView)
                     print("Send OTP for \(router.usePhone ? "phone" : "email") -> \(router.emailOrPhone)")
                 } label: {
                     Text("SEND OTP")

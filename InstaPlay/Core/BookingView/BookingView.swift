@@ -13,7 +13,6 @@ struct BookingView: View {
             Text("Booking")
                 .font(.largeTitle)
                 .padding()
-            Spacer()
         }
     }
 }

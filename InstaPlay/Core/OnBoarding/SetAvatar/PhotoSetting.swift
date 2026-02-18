@@ -20,6 +20,8 @@ struct PhotoSetting: View {
     @State private var imageLoadingTask: Task<Void, Never>? = nil
     @ObservedObject var router: AppRouterViewModel
 
+    let onFinish: () -> Void   // 🔑 callback
+
     
     var body: some View {
         GeometryReader { geo in
@@ -120,7 +122,7 @@ struct PhotoSetting: View {
                 }
                 
                 Button {
-                    router.push(.main)
+                    onFinish()
                 } label: {
                     Text("DONE")
                         .font(.title3)

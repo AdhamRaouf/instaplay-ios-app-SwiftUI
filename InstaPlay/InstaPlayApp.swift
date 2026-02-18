@@ -38,15 +38,15 @@ final class MockIntrospectionService: IntrospectionService {
     func fetchIntrospection(completion: @escaping (Introspection?) -> Void) {
         // Simulate network delay
         
-
+        
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
             
             let mockResponse = Introspection(
-                id: nil,
-                active: false,
-                sportOnBoarded: false,
-                locationOnBoarded: false,
-                avatarOnBoarded: false
+                id: 123,
+                active: true,
+                sportOnBoarded: true,
+                locationOnBoarded: true,
+                avatarOnBoarded: true
             )
             
             completion(mockResponse)
@@ -62,7 +62,7 @@ struct Introspection: Decodable {
     let avatarOnBoarded: Bool
 }
 
-enum AppFlow: Hashable {
+enum IntrospectionFlow: Hashable {
     case loading
     case login
     case VerificationCodeView
@@ -70,142 +70,187 @@ enum AppFlow: Hashable {
     case selectSport
     case setLocation
     case photoSetting
-    case main
 }
 
 
- class AppRouterViewModel: ObservableObject {
+
+enum MainAppFlow: Hashable {
+    case main
     
-        
-     @Published var path = NavigationPath()
+}
 
-     
-     @Published var emailOrPhone: String = ""
-     @Published var usePhone: Bool = false
-     @Published var isChecked: Bool = false
 
-     
-     
-     func push(_ flow: AppFlow) {
-           path.append(flow)
-       }
 
-       func pop() {
-           guard !path.isEmpty else { return }
-           path.removeLast()
-       }
-
-       func reset(to flow: AppFlow) {
-           path = NavigationPath()
-           path.append(flow)
-       }
+final class AppRouterViewModel: ObservableObject {
     
+    
+    enum AppRoot {
+        case introspection
+        case main
+    }
+    
+    @Published var root: AppRoot = .introspection
+    
+    @Published var introspectionPath = NavigationPath()
+    @Published var mainPath = NavigationPath()
+    
+    
+    @Published var emailOrPhone: String = ""
+    @Published var usePhone: Bool = false
+    @Published var isChecked: Bool = false
+    
+    
+    @Published var didFinishIntrospection = false
     
     private let introspectionService: IntrospectionService
+    
+    
+    
+    func pushIntro(_ flow: IntrospectionFlow) {
+        introspectionPath.append(flow)
+    }
+    
+    func resetIntro(to flow: IntrospectionFlow) {
+        introspectionPath = NavigationPath()
+        introspectionPath.append(flow)
+    }
+    
+    func finishIntrospection() {
+        root = .main
+        mainPath = NavigationPath()
+        mainPath.append(MainAppFlow.main) // push animation
+    }
+    
+    
+    func pushmain(_ flow: MainAppFlow) {
+        mainPath.append(flow)
+    }
+    
     
     init(introspectionService: IntrospectionService) {
         self.introspectionService = introspectionService
         fetchIntrospection()
     }
- 
-     
-     private func fetchIntrospection() {
-
-          introspectionService.fetchIntrospection { [weak self] introspection in
-              DispatchQueue.main.async {
-
-                  guard let self else { return }
-
-                  guard let introspection else {
-                      self.reset(to: .login)
-                      return
-                  }
-
-                  if introspection.id == nil {
-                      self.reset(to: .login)
-                  } else if !introspection.active {
-                      self.reset(to: .userInfo)
-                  } else if !introspection.sportOnBoarded {
-                      self.reset(to: .selectSport)
-                  } else if !introspection.locationOnBoarded {
-                      self.reset(to: .setLocation)
-                  } else if !introspection.avatarOnBoarded {
-                      self.reset(to: .photoSetting)
-                  } else {
-                      self.reset(to: .main)
-                  }
-              }
-          }
-      }
-     
-     
+    
+    
+    private func fetchIntrospection() {
+        introspectionService.fetchIntrospection { [weak self] introspection in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                
+                guard let introspection else {
+                    self.resetIntro(to: .login)
+                    return
+                }
+                
+                if introspection.id == nil {
+                    self.resetIntro(to: .login)
+                } else if !introspection.active {
+                    self.resetIntro(to: .userInfo)
+                } else if !introspection.sportOnBoarded {
+                    self.resetIntro(to: .selectSport)
+                } else if !introspection.locationOnBoarded {
+                    self.resetIntro(to: .setLocation)
+                } else if !introspection.avatarOnBoarded {
+                    self.resetIntro(to: .photoSetting)
+                } else {
+                    self.finishIntrospection()
+                }
+            }
+        }
+    }
+    
+    
+    
+    
 }
 
 
 struct RootView: View {
-
+    
     @StateObject private var router =
-        AppRouterViewModel(introspectionService: MockIntrospectionService())
-
+    AppRouterViewModel(introspectionService: MockIntrospectionService())
+    
     var body: some View {
-        NavigationStack(path: $router.path) {
+        Group {
+            switch router.root {
+                
+            case .introspection:
+                IntrospectionStack()
+                
+            case .main:
+                MainStack()
+            }
+        }
+        .environmentObject(router)
+        
+    }
+}
 
-            // Initial screen (root)
+struct IntrospectionStack: View {
+    
+    @EnvironmentObject var router: AppRouterViewModel
+    
+    var body: some View {
+        NavigationStack(path: $router.introspectionPath) {
+            
             ProgressView()
-                .environmentObject(router)
-                .navigationBarBackButtonHidden(true)
-
-                .navigationDestination(for: AppFlow.self) { flow in
-                    destinationView(for: flow)
+                .navigationDestination(for: IntrospectionFlow.self) { flow in
+                    destination(for: flow)
                 }
         }
     }
-
+    
     @ViewBuilder
-    private func destinationView(for flow: AppFlow) -> some View {
+    private func destination(for flow: IntrospectionFlow) -> some View {
         switch flow {
-
-        case .loading:
-            ProgressView()
-
+            
         case .login:
             UserLogInView()
-                .environmentObject(router)
                 .navigationBarBackButtonHidden(true)
-
         case .VerificationCodeView:
             VerificationCodeView()
-            .environmentObject(router)
-
-
+            
         case .userInfo:
             UserInfoView()
-            .environmentObject(router)
-            .navigationBarBackButtonHidden(true)
-
-
-
+                .navigationBarBackButtonHidden(true)
         case .selectSport:
             SelectSportView()
-                .environmentObject(router)
                 .navigationBarBackButtonHidden(true)
-
-
+            
         case .setLocation:
             SetLocationView(router: router)
-                .environmentObject(router)
                 .navigationBarBackButtonHidden(true)
-
-
         case .photoSetting:
-            PhotoSetting(router: router)
-                .environmentObject(router)
+            PhotoSetting(
+                router: router, onFinish: {
+                    router.finishIntrospection()
+                }
+            )
+            .navigationBarBackButtonHidden(true)
+        default:
+            ProgressView()
+        }
+    }
+}
 
-        case .main:
+
+struct MainStack: View {
+    
+    @EnvironmentObject var router: AppRouterViewModel
+    
+    var body: some View {
+        NavigationStack(path: $router.mainPath) {
+            
             MainTabBarRepresentable()
-                .ignoresSafeArea()
-                .navigationBarBackButtonHidden(true)
-        
+                .navigationDestination(for: MainAppFlow.self) { flow in
+                    switch flow {
+                    case .main:
+                        MainTabBarRepresentable()
+                            .ignoresSafeArea()
+                            .navigationBarBackButtonHidden(true)
+                    }
+                }
         }
     }
 }

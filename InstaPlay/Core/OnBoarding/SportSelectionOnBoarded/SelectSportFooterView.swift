@@ -47,7 +47,7 @@ struct SportSelectionView: View {
 
             
             Button {
-                router.push(.setLocation)
+                router.pushIntro(.setLocation)
 
             } label: {
                 Text("Done")

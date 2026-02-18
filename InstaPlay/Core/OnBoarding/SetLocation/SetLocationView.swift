@@ -27,7 +27,7 @@ struct SetLocationView: View {
                 HStack {
                     Spacer()
                     Button {
-                        router.push(.photoSetting)
+                        router.pushIntro(.photoSetting)
 
                     } label: {
                         Text("SAVE")

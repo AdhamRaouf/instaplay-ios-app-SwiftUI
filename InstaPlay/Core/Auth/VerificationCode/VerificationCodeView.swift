@@ -15,9 +15,6 @@ struct VerificationRoute: Hashable {
 
 
 struct VerificationCodeView: View {
-//    let email: String
-//    let isChecked: Bool
-//    let usePhone: Bool
     
     @State private var otp: String = ""
     private let maxDigits = 6
@@ -98,7 +95,7 @@ struct VerificationCodeView: View {
         guard otp.count >= maxDigits, !hasSubmitted else { return }
         hasSubmitted = true
         // perform verification logic here if needed, then navigate
-        router.push(.userInfo)
+        router.pushIntro(.userInfo)
 
     }
     

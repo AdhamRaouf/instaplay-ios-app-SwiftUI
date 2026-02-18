@@ -20,8 +20,6 @@ struct User {
 
 
 struct UserInfoView: View {
-//    let emailORphone: String
-//    let usePhone: Bool
     
     @EnvironmentObject var router: AppRouterViewModel
 
@@ -108,7 +106,7 @@ struct UserInfoView: View {
                     Button {
                         print("PROCEED tapped!")
                         
-                        router.push(.selectSport)
+                        router.pushIntro(.selectSport)
 
                     } label: {
                         Text("PROCEED")
