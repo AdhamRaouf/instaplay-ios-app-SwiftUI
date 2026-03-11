@@ -8,26 +8,9 @@
 import SwiftUI
 
 struct LoginView: View {
-//    @State private var email: String = ""
-//    @State private var isChecked: Bool = false
-//    @State private var usePhone: Bool = false
     @ObservedObject var router: AppRouterViewModel
 
     var geo: GeometryProxy
-    
-    
-    
-//    private var isSendEnabled: Bool {
-//        if usePhone {
-//            // Count digits only
-//            let digits = phoneDigits(from: email)
-//            return digits.count == 11
-//        } else {
-//            return isValidEmail(email)
-//        }
-//    }
-    
-    
     
     
     private var isSendEnabled: Bool {
@@ -75,7 +58,6 @@ struct LoginView: View {
                     Color(.gray)
                         .frame(width: 1, height: 20)
                     
-//                    TextField(usePhone ? "01234567895" : "example@gmail,com", text: $email)
                     TextField(router.usePhone ? "01234567895" : "example@gmail,com",text: $router.emailOrPhone)
                         .textContentType(router.usePhone ? .telephoneNumber : .emailAddress)
                         .keyboardType(router.usePhone ? .numberPad : .emailAddress)
@@ -144,7 +126,7 @@ struct LoginView: View {
                 
                 
                 
-                GoogleAndAppleSignin(isPhoneMode: $router.usePhone, email: $router.emailOrPhone)
+                GoogleAndAppleSignin(router: router, isPhoneMode: $router.usePhone, email: $router.emailOrPhone)
                 
                 
                 Spacer()

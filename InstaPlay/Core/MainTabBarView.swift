@@ -10,8 +10,11 @@ import SwiftUI
 
 
 struct MainTabBarRepresentable: UIViewControllerRepresentable {
+    
+    @ObservedObject var router: AppRouterViewModel
+
     func makeUIViewController(context: Context) -> UITabBarController {
-        let tabBarController = MainTabBarController()
+        let tabBarController = MainTabBarController(router: router)
         return tabBarController
     }
     
@@ -20,7 +23,20 @@ struct MainTabBarRepresentable: UIViewControllerRepresentable {
     }
 }
 
+
 class MainTabBarController: UITabBarController {
+    
+    
+    let router: AppRouterViewModel
+     
+     init(router: AppRouterViewModel) {
+         self.router = router
+         super.init(nibName: nil, bundle: nil)
+     }
+     
+     required init?(coder: NSCoder) {
+         fatalError("init(coder:) has not been implemented")
+     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -45,12 +61,27 @@ class MainTabBarController: UITabBarController {
         
         if showMainNavBar {
             wrappedView = AnyView(
-                WithMainNavBar {
+                WithMainNavBar(router: self.router) {
                     rootView
                 } onBellTap: {
                     let hosting = UIHostingController(rootView: NotificationView())
                     hosting.hidesBottomBarWhenPushed = true
                     nav.pushViewController(hosting, animated: true)
+                } onLocationTap: {
+                    
+
+                       let hosting = UIHostingController(
+                        rootView: SetLocationView(router: self.router, isSaveButtonHidden: true)
+                       )
+
+                       hosting.modalPresentationStyle = .pageSheet
+
+                       if let sheet = hosting.sheetPresentationController {
+                           sheet.detents = [.medium(), .large()]
+                           sheet.prefersGrabberVisible = true
+                       }
+
+                       nav.present(hosting, animated: true)
                 }
             )
         } else {
@@ -67,18 +98,7 @@ class MainTabBarController: UITabBarController {
         return nav
     }
     
-    
-    
-    //    private func makeNavController<V: View>(rootView: V, title: String, imageName: String) -> UINavigationController {
-    //        let hosting = UIHostingController(rootView: rootView)
-    //
-    //        let nav = UINavigationController(rootViewController: hosting)
-    //        let image = UIImage(named: imageName)
-    //
-    //        nav.tabBarItem = UITabBarItem(title: title, image: image, selectedImage: image)
-    //        return nav
-    //    }
-    
+  
     private func configureAppearance() {
         // Use UITabBarAppearance to control both selected and unselected appearance reliably
         let appearance = UITabBarAppearance()
@@ -105,18 +125,13 @@ class MainTabBarController: UITabBarController {
 }
 
 
-#Preview {
-    MainTabBarRepresentable()
-        .ignoresSafeArea()
-}
-
-
-
 struct MainNavBarView: View {
     
     
     let onBellTap: () -> Void
+    let onLocationTap: () -> Void
     
+    @ObservedObject var router: AppRouterViewModel
     
     var body: some View {
         VStack(spacing: 0) {
@@ -125,14 +140,13 @@ struct MainNavBarView: View {
                 
                 // LEFT SECTION
                 Button {
-                    
+                    onLocationTap()
                 } label: {
                     HStack(spacing: 6) {
                         Image("mappin")
                             .foregroundColor(Color(red: 0/255, green: 120/255, blue: 74/255))
                         
-                        Text("Al Thumama Football Ground")
-                            .lineLimit(1)
+                        Text(router.selectedLocation)                            .lineLimit(1)
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundColor(Color(red: 18/255, green: 52/255, blue: 38/255))
                         
@@ -176,35 +190,40 @@ struct MainNavBarView: View {
             .background(.white)
             
         }
+      
     }
+       
 }
-
 
 
 struct WithMainNavBar<Content: View>: View {
     
     let content: Content
     let onBellTap: () -> Void
+    let onLocationTap: () -> Void
+    let router: AppRouterViewModel
     
     init(
+        router: AppRouterViewModel,
         @ViewBuilder content: () -> Content,
-        onBellTap: @escaping () -> Void
+        onBellTap: @escaping () -> Void,
+        onLocationTap: @escaping () -> Void
     ) {
+        self.router = router
         self.content = content()
         self.onBellTap = onBellTap
+        self.onLocationTap = onLocationTap
     }
     
     var body: some View {
         VStack(spacing: 0) {
-            MainNavBarView(onBellTap: onBellTap)
-            content
+            MainNavBarView(onBellTap: onBellTap, onLocationTap: onLocationTap, router: router)
+                        content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Color.white)
     }
 }
-
-
 
 
 struct NotificationView: View {
@@ -254,10 +273,4 @@ struct NotificationView: View {
 
     }
     
-}
-
-
-
-#Preview {
-    NotificationView()
 }

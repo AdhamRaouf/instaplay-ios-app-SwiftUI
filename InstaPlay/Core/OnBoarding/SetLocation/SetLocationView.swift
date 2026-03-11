@@ -19,23 +19,35 @@ struct SetLocationView: View {
     @StateObject private var searchVM = LocationSearchViewModel()
     
     @ObservedObject var router: AppRouterViewModel
-
+    
+    @Environment(\.dismiss) private var dismiss
+    
+    var isSaveButtonHidden: Bool
+    
     var body: some View {
         GeometryReader { geo in
             VStack(spacing: 8) {
                 
                 HStack {
                     Spacer()
-                    Button {
-                        router.pushIntro(.photoSetting)
+                    
+                    if isSaveButtonHidden {
+                        Color
+                            .clear
+                        .frame(height: 30)
+                    } else {
+                        Button {
+                            router.pushIntro(.photoSetting)
 
-                    } label: {
-                        Text("SAVE")
-                            .defultButton(geo: geo, isButtonEnabled: false, widthP: 4.1, height: 35)
+                        } label: {
+                            Text("SAVE")
+                                .defultButton(geo: geo, isButtonEnabled: false, widthP: 4.1, height: 35)
 
 
+                        }
+                        .padding(.trailing)
                     }
-                    .padding(.trailing)
+                   
 
                 }
                 // 🔍 Location TextField
@@ -74,6 +86,8 @@ struct SetLocationView: View {
                         if !newAddress.isEmpty {
                             location = newAddress
                             searchVM.results = []
+                            router.selectedLocation = newAddress
+                            dismiss()
                         }
                     }
 
@@ -108,6 +122,9 @@ struct SetLocationView: View {
                         .onTapGesture {
                             location = item.title
                             searchVM.results = []
+                            
+                            router.selectedLocation = item.title
+                            dismiss()
                             
                             searchVM.resolve(item) { coordinate in
                                 print("Lat:", coordinate.latitude)

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct GoogleAndAppleSignin: View {
-    
+    @ObservedObject var router: AppRouterViewModel
     @Binding var isPhoneMode: Bool
     @Binding var email: String
 
@@ -106,7 +106,24 @@ struct GoogleAndAppleSignin: View {
                 
                 // GOOGLE BUTTON
                 Button {
-                    print("Google tapped")
+                    
+                    guard let root = UIApplication.shared.rootController() else { return }
+                    
+                    GoogleSignInManager.shared.signIn(presenting: root) { token, email, name, image in
+                        
+                        print("GOOGLE TOKEN:", token ?? "")
+                        print("EMAIL:", email ?? "")
+                        print("NAME:", name ?? "")
+                        print("IMAGE:", image ?? "")
+                        
+                        if let email = email {
+                            self.email = email
+                        }
+                        
+                        router.pushIntro(.userInfo)
+
+                    }
+                    
                 } label: {
                     ZStack {
                         Color(.systemGray4)
@@ -134,6 +151,10 @@ struct GoogleAndAppleSignin: View {
 }
 
 
-#Preview {
-    GoogleAndAppleSignin(isPhoneMode: .constant(false), email: .constant(""))
-}
+//#Preview {
+//    GoogleAndAppleSignin(isPhoneMode: .constant(true), email: .constant(""))
+//}
+
+
+
+// 922194602930-8ifm477mffteui114e842qpo5brb2mn2.apps.googleusercontent.com

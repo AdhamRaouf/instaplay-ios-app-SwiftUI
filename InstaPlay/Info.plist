@@ -2,23 +2,39 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>We need your location to automatically fill your address.</string>
-	<key>UILaunchScreen</key>
-	<dict>
-		<key>UIColorName</key>
-		<string>customGreen</string>
-		<key>UIImageName</key>
-		<string>background</string>
-		<key>UIImageRespectsSafeAreaInsets</key>
-		<false/>
-		<key>UILaunchScreen</key>
-		<dict/>
-		<key>UINavigationBar</key>
-		<dict>
-			<key>UIImageName</key>
-			<string></string>
-		</dict>
-	</dict>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>We need your location to automatically fill your address.</string>
+
+    <!-- Launch Screen -->
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>customGreen</string>
+        <key>UIImageName</key>
+        <string>background</string>
+        <key>UIImageRespectsSafeAreaInsets</key>
+        <false/>
+    </dict>
+
+    <!-- Google Sign In Client ID -->
+    <key>GIDClientID</key>
+    <string>922194602930-8ifm477mffteui114e842qpo5brb2mn2.apps.googleusercontent.com</string>
+
+    <!-- Required for Google Sign In Redirect -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>com.googleusercontent.apps.922194602930-8ifm477mffteui114e842qpo5brb2mn2</string>
+            </array>
+        </dict>
+    </array>
+
 </dict>
 </plist>
+
+
+

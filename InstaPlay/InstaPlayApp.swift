@@ -42,7 +42,7 @@ final class MockIntrospectionService: IntrospectionService {
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
             
             let mockResponse = Introspection(
-                id: 123,
+                id: 87698,
                 active: true,
                 sportOnBoarded: true,
                 locationOnBoarded: true,
@@ -99,6 +99,7 @@ final class AppRouterViewModel: ObservableObject {
     @Published var usePhone: Bool = false
     @Published var isChecked: Bool = false
     
+    @Published var selectedLocation: String = "Select Location"
     
     @Published var didFinishIntrospection = false
     
@@ -219,7 +220,7 @@ struct IntrospectionStack: View {
                 .navigationBarBackButtonHidden(true)
             
         case .setLocation:
-            SetLocationView(router: router)
+            SetLocationView(router: router, isSaveButtonHidden: false)
                 .navigationBarBackButtonHidden(true)
         case .photoSetting:
             PhotoSetting(
@@ -242,11 +243,11 @@ struct MainStack: View {
     var body: some View {
         NavigationStack(path: $router.mainPath) {
             
-            MainTabBarRepresentable()
+            MainTabBarRepresentable(router: router)
                 .navigationDestination(for: MainAppFlow.self) { flow in
                     switch flow {
                     case .main:
-                        MainTabBarRepresentable()
+                        MainTabBarRepresentable(router: router)
                             .ignoresSafeArea()
                             .navigationBarBackButtonHidden(true)
                     }
