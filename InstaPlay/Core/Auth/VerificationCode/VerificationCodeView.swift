@@ -27,8 +27,6 @@ struct VerificationCodeView: View {
 
     @State private var hasSubmitted: Bool = false
     
-//    @ObservedObject var router: AppRouterViewModel
-
     @EnvironmentObject var router: AppCoordinator
 
     
@@ -36,6 +34,23 @@ struct VerificationCodeView: View {
             GeometryReader { geo in
                 VStack(alignment: .center, spacing: 12 ) {
                     
+                    // Back button
+                    HStack {
+                        Button {
+                            router.goBack()
+                        } label: {
+                            Image(systemName: "chevron.left")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(.primary)
+                                .frame(width: 40, height: 40)
+                                .background(.ultraThinMaterial)
+                                .clipShape(Circle())
+                        }
+                        Spacer()
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+
                     
                     Text("Verifying:")
                     Text(router.emailOrPhone)

@@ -61,92 +61,229 @@ struct InstaPlayApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .ignoresSafeArea()
+//                .ignoresSafeArea()
         }
     }
 }
 
 // MARK: - Coordinator
 
+//final class AppCoordinator: ObservableObject {
+//    
+//    // The one source of truth — just a String tag, no enum
+//    @Published var currentScreen: String = "loading"
+//    @Published var emailOrPhone: String = ""
+//    @Published var usePhone: Bool = false
+//    @Published var isChecked: Bool = false
+//    @Published var selectedLocation: String?
+//    @Published var isInMainApp: Bool = false
+//    
+//    private let introspectionService: IntrospectionService
+//    
+//    init(service: IntrospectionService = MockIntrospectionService()) {
+//        self.introspectionService = service
+//        fetchIntrospection()
+//    }
+//    
+//    // MARK: - Navigation
+//    
+//    func show(_ screen: String) {
+//        withAnimation {
+//            currentScreen = screen
+//        }
+//    }
+//    
+//    func goToMain() {
+//        withAnimation {
+//            isInMainApp = true
+//        }
+//    }
+//    
+//    // MARK: - Introspection
+//    
+//    private func fetchIntrospection() {
+//        introspectionService.fetchIntrospection { [weak self] result in
+//            DispatchQueue.main.async {
+//                guard let self else { return }
+//                guard let result else { self.show("login"); return }
+//                
+//                if result.id == nil            { self.show("login") }
+//                else if !result.active         { self.show("userInfo") }
+//                else if !result.sportOnBoarded { self.show("selectSport") }
+//                else if !result.locationOnBoarded { self.show("setLocation") }
+//                else if !result.avatarOnBoarded   { self.show("photoSetting") }
+//                else                           { self.goToMain() }
+//            }
+//        }
+//    }
+//}
+
+
+
+
 final class AppCoordinator: ObservableObject {
     
-    // The one source of truth — just a String tag, no enum
     @Published var currentScreen: String = "loading"
     @Published var emailOrPhone: String = ""
     @Published var usePhone: Bool = false
     @Published var isChecked: Bool = false
     @Published var selectedLocation: String?
     @Published var isInMainApp: Bool = false
-    
+    @Published var isGoingBack: Bool = false
+
+    private let screenOrder: [String] = [
+        "loading", "login", "verificationCode", "userInfo",
+        "selectSport", "setLocation", "photoSetting"
+    ]
+
     private let introspectionService: IntrospectionService
-    
+
     init(service: IntrospectionService = MockIntrospectionService()) {
         self.introspectionService = service
         fetchIntrospection()
     }
-    
-    // MARK: - Navigation
-    
+
     func show(_ screen: String) {
-        withAnimation {
+        let currentIndex = screenOrder.firstIndex(of: currentScreen) ?? 0
+        let nextIndex = screenOrder.firstIndex(of: screen) ?? 0
+        isGoingBack = nextIndex < currentIndex
+
+        withAnimation(.easeInOut(duration: 0.35)) {
             currentScreen = screen
         }
     }
-    
+
+    func goBack() {
+        let currentIndex = screenOrder.firstIndex(of: currentScreen) ?? 1
+        guard currentIndex > 1 else { return }
+        let previousScreen = screenOrder[currentIndex - 1]
+        show(previousScreen)
+    }
+
     func goToMain() {
-        withAnimation {
+        isGoingBack = false
+        withAnimation(.easeInOut(duration: 0.35)) {
             isInMainApp = true
         }
     }
-    
-    // MARK: - Introspection
-    
+
     private func fetchIntrospection() {
         introspectionService.fetchIntrospection { [weak self] result in
             DispatchQueue.main.async {
                 guard let self else { return }
                 guard let result else { self.show("login"); return }
-                
-                if result.id == nil            { self.show("login") }
-                else if !result.active         { self.show("userInfo") }
-                else if !result.sportOnBoarded { self.show("selectSport") }
-                else if !result.locationOnBoarded { self.show("setLocation") }
-                else if !result.avatarOnBoarded   { self.show("photoSetting") }
-                else                           { self.goToMain() }
+
+                if result.id == nil                   { self.show("login") }
+                else if !result.active                { self.show("userInfo") }
+                else if !result.sportOnBoarded        { self.show("selectSport") }
+                else if !result.locationOnBoarded     { self.show("setLocation") }
+                else if !result.avatarOnBoarded       { self.show("photoSetting") }
+                else                                  { self.goToMain() }
             }
         }
     }
 }
-
 // MARK: - RootView
+
+//struct RootView: View {
+//    @StateObject private var coordinator = AppCoordinator()
+//    
+//    var body: some View {
+//        Group {
+//            if coordinator.isInMainApp {
+//                MainStack(coordinator: coordinator)
+//            } else {
+//                OnboardingStack(coordinator: coordinator)
+//            }
+//        }
+//        .environmentObject(coordinator)
+//    }
+//}
+
+
 
 struct RootView: View {
     @StateObject private var coordinator = AppCoordinator()
-    
+
     var body: some View {
-        Group {
+        ZStack {
             if coordinator.isInMainApp {
                 MainStack(coordinator: coordinator)
+                    .transition(
+                        .asymmetric(
+                            insertion: .move(edge: .trailing),
+                            removal:   .move(edge: .leading)
+                        )
+                    )
             } else {
                 OnboardingStack(coordinator: coordinator)
+                    .transition(
+                        .asymmetric(
+                            insertion: .move(edge: .leading),
+                            removal:   .move(edge: .trailing) // slides left when entering main app
+                        )
+                    )
             }
         }
         .environmentObject(coordinator)
     }
 }
 
+
 // MARK: - Onboarding Stack
+
+//struct OnboardingStack: View {
+//    @ObservedObject var coordinator: AppCoordinator
+//    
+//    var body: some View {
+//        NavigationStack {
+//            screenView(for: coordinator.currentScreen)
+//                .navigationBarBackButtonHidden(true)
+//        }
+//    }
+//    
+//    @ViewBuilder
+//    private func screenView(for screen: String) -> some View {
+//        switch screen {
+//        case "login":
+//            UserLogInView()
+//        case "verificationCode":
+//            VerificationCodeView()
+//        case "userInfo":
+//            UserInfoView()
+//        case "selectSport":
+//            SelectSportView()
+//        case "setLocation":
+//            SetLocationView(router: coordinator, isSaveButtonHidden: false)
+//        case "photoSetting":
+//            PhotoSetting(router: coordinator) {
+//                coordinator.goToMain()
+//            }
+//        default:
+//            ProgressView()
+//        }
+//    }
+//}
+
+
 
 struct OnboardingStack: View {
     @ObservedObject var coordinator: AppCoordinator
-    
+
     var body: some View {
-        NavigationStack {
+        ZStack {
             screenView(for: coordinator.currentScreen)
-                .navigationBarBackButtonHidden(true)
+                .transition(
+                    .asymmetric(
+                        insertion: .move(edge: coordinator.isGoingBack ? .leading : .trailing),
+                        removal:   .move(edge: coordinator.isGoingBack ? .trailing : .leading)
+                    )
+                )
+                .id(coordinator.currentScreen) // forces SwiftUI to swap views
         }
+        .navigationBarBackButtonHidden(false)
     }
-    
+
     @ViewBuilder
     private func screenView(for screen: String) -> some View {
         switch screen {
@@ -169,6 +306,7 @@ struct OnboardingStack: View {
         }
     }
 }
+
 
 // MARK: - Main Stack
 
