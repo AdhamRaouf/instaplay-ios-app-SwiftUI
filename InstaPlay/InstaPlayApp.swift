@@ -27,7 +27,7 @@ final class MockIntrospectionService: IntrospectionService {
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
             
             let mockResponse = Introspection(
-                id: nil,
+                id: 6868,
                 active: true,
                 sportOnBoarded: true,
                 locationOnBoarded: true,

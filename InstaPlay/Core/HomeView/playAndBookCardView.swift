@@ -20,7 +20,6 @@ struct playAndBookCardView: View {
 
     var body: some View {
         ZStack {
-            
             VStack(spacing: -10) {
                 ZStack {
                     Image(imageName)

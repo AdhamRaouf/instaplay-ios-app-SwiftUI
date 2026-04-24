@@ -15,18 +15,19 @@ struct CoachingSessionsView: View {
     var isSplited: Bool
     var isCircle: Bool
     var body: some View {
+        GeometryReader { cardGeo in
         ZStack {
-            HStack() {
+            HStack {
                 ZStack {
                     if isCircle {
                         Color(Color(.systemGray5))
-                            .frame(width: geo.size.width / 8, height: geo.size.height)
+                            .frame(width: geo.size.width / 8, height: cardGeo.size.height)
                             .clipShape(Circle())
                             .padding(.leading)
                     } else {
                         Color(Color(.systemGray5))
-                            .frame(width: geo.size.width / 5.9, height: geo.size.height)
-
+                            .frame(width: geo.size.width / 5.9, height: cardGeo.size.height)
+                        
                     }
                     
                     if isCircle {
@@ -36,28 +37,28 @@ struct CoachingSessionsView: View {
                                 .resizable()
                                 .frame(width: 30, height: 30)
                                 .padding(.leading)
-
+                            
                         } else {
                             Image(image)
                                 .renderingMode(.template)
                                 .resizable()
                                 .frame(width: 40, height: 40)
-
+                            
                         }
                         
-
                         
-
+                        
+                        
                     } else {
-                    
-                            Image(image)
-                                .renderingMode(.template)
-                                .resizable()
-                                .frame(width: 40, height: 40)
-
+                        
+                        Image(image)
+                            .renderingMode(.template)
+                            .resizable()
+                            .frame(width: 40, height: 40)
+                        
                         
                     }
-
+                    
                 }
                 
                 Spacer()
@@ -66,7 +67,7 @@ struct CoachingSessionsView: View {
                     Text(title)
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(Color(.black))
-
+                    
                     
                     if image == "gift" {
                         Text("Earn \(Text("60 pro points").foregroundColor(Color(constants.customGreenColor))) by inviting your friend")
@@ -77,12 +78,13 @@ struct CoachingSessionsView: View {
                             .font(.system(size: 15, weight: .medium))
                             .foregroundColor(.gray)
                     }
-
-
+                    
+                    
                 }
                 Spacer()
             }
         }
+    }
         .frame(width: isSplited ? (geo.size.width / 1.12) / 2 : geo.size.width / 1.12 ,
                height: 75)
         .background(Color.white)
