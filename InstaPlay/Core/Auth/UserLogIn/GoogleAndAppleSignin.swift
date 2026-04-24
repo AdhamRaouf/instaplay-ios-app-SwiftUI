@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct GoogleAndAppleSignin: View {
-    @ObservedObject var router: AppRouterViewModel
+    @ObservedObject var router: AppCoordinator
     @Binding var isPhoneMode: Bool
     @Binding var email: String
 
@@ -120,8 +120,7 @@ struct GoogleAndAppleSignin: View {
                             self.email = email
                         }
                         
-                        router.pushIntro(.userInfo)
-
+                        router.show("userInfo")
                     }
                     
                 } label: {

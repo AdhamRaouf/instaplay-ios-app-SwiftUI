@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		5A101A3F2EDC533300D56505 /* VerificationCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A101A3E2EDC533300D56505 /* VerificationCodeView.swift */; };
+		5A103F072F6465120039A049 /* RoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A103F062F6465120039A049 /* RoundView.swift */; };
 		5A3586402ED99499003E225F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35863C2ED99499003E225F /* ContentView.swift */; };
 		5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35863D2ED99499003E225F /* InstaPlayApp.swift */; };
 		5A3586422ED99499003E225F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A35863B2ED99499003E225F /* Assets.xcassets */; };
@@ -20,6 +21,19 @@
 		5A3586562ED994EE003E225F /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A35864D2ED994EE003E225F /* MoreView.swift */; };
 		5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */; };
 		5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A43C4A72EDA6D03003C255E /* constants.swift */; };
+		5A47F2CC2F8ECFEB0050AB5D /* ReviewBookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A47F2CB2F8ECFEB0050AB5D /* ReviewBookingView.swift */; };
+		5A49F96B2F86F4250017AECC /* VenueimageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F96A2F86F4250017AECC /* VenueimageView.swift */; };
+		5A49F96D2F86F4350017AECC /* VenueNameSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F96C2F86F4350017AECC /* VenueNameSection.swift */; };
+		5A49F96F2F86F4450017AECC /* VenueActionsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F96E2F86F4450017AECC /* VenueActionsSection.swift */; };
+		5A49F9712F86F44F0017AECC /* VenueAmenitisSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F9702F86F44F0017AECC /* VenueAmenitisSection.swift */; };
+		5A49F9732F86F4590017AECC /* VenueOffersSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F9722F86F4590017AECC /* VenueOffersSection.swift */; };
+		5A49F9752F86F4680017AECC /* VenueDescriptionSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F9742F86F4680017AECC /* VenueDescriptionSection.swift */; };
+		5A49F9772F86F4710017AECC /* VenueUsersRatingSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F9762F86F4710017AECC /* VenueUsersRatingSection.swift */; };
+		5A49F9792F86F47B0017AECC /* VenueSortBySection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F9782F86F47B0017AECC /* VenueSortBySection.swift */; };
+		5A49F97B2F86F4850017AECC /* VenueUsersReviewSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F97A2F86F4850017AECC /* VenueUsersReviewSection.swift */; };
+		5A49F97D2F86F4910017AECC /* VenueBookNowSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F97C2F86F4910017AECC /* VenueBookNowSection.swift */; };
+		5A49F97F2F86F6950017AECC /* VenueUserReviewsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A49F97E2F86F6950017AECC /* VenueUserReviewsSheet.swift */; };
+		5A59737C2F7A6017007DEB57 /* Cosmos in Frameworks */ = {isa = PBXBuildFile; productRef = 5A59737B2F7A6017007DEB57 /* Cosmos */; };
 		5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */; };
 		5A5B1D4E2EDB891B007FCDEC /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */; };
 		5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */; };
@@ -30,10 +44,15 @@
 		5A794B892F5D436D001336E0 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 5A794B882F5D436D001336E0 /* GoogleSignInSwift */; };
 		5A794B8B2F5D4429001336E0 /* GoogleSignInManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A794B8A2F5D4429001336E0 /* GoogleSignInManager.swift */; };
 		5A794B8D2F5D4449001336E0 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A794B8C2F5D4449001336E0 /* UIViewController+Extension.swift */; };
+		5A9429AB2F672B5B00EEFED6 /* VenueDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9429AA2F672B5B00EEFED6 /* VenueDetailsView.swift */; };
+		5A94EA5E2F894C3D0014867C /* VenueBookigRate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A94EA5D2F894C3D0014867C /* VenueBookigRate.swift */; };
 		5A9B110F2EDD0C7F007361AB /* UserInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B110E2EDD0C7F007361AB /* UserInfoView.swift */; };
 		5A9B11122EDD566B007361AB /* MaterialOutlinedTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */; };
 		5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11152EDD5719007361AB /* SelectSportView.swift */; };
 		5A9B11182EDD5E45007361AB /* SelectSportHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */; };
+		5AB3A4BB2F8B97230022A88B /* PriceRulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB3A4BA2F8B97230022A88B /* PriceRulesView.swift */; };
+		5AB3A4BE2F8BA3FB0022A88B /* SelectBookingDateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB3A4BD2F8BA3FB0022A88B /* SelectBookingDateView.swift */; };
+		5AB3A4C12F8BA74A0022A88B /* FSCalendar in Frameworks */ = {isa = PBXBuildFile; productRef = 5AB3A4C02F8BA74A0022A88B /* FSCalendar */; };
 		5AB911B72F508E630068287E /* StartPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB911B62F508E630068287E /* StartPlayingView.swift */; };
 		5AB911B92F5094C40068287E /* CoachingSessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB911B82F5094C40068287E /* CoachingSessionsView.swift */; };
 		5AB911BB2F50960F0068287E /* playAndBookCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB911BA2F50960F0068287E /* playAndBookCardView.swift */; };
@@ -43,6 +62,7 @@
 
 /* Begin PBXFileReference section */
 		5A101A3E2EDC533300D56505 /* VerificationCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerificationCodeView.swift; sourceTree = "<group>"; };
+		5A103F062F6465120039A049 /* RoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundView.swift; sourceTree = "<group>"; };
 		5A35862B2ED99400003E225F /* InstaPlay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstaPlay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A35863B2ED99499003E225F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5A35863C2ED99499003E225F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -57,6 +77,18 @@
 		5A3586592ED995B8003E225F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5A43C4A22EDA6C5E003C255E /* UserLogInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserLogInView.swift; sourceTree = "<group>"; };
 		5A43C4A72EDA6D03003C255E /* constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = constants.swift; sourceTree = "<group>"; };
+		5A47F2CB2F8ECFEB0050AB5D /* ReviewBookingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewBookingView.swift; sourceTree = "<group>"; };
+		5A49F96A2F86F4250017AECC /* VenueimageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueimageView.swift; sourceTree = "<group>"; };
+		5A49F96C2F86F4350017AECC /* VenueNameSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueNameSection.swift; sourceTree = "<group>"; };
+		5A49F96E2F86F4450017AECC /* VenueActionsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueActionsSection.swift; sourceTree = "<group>"; };
+		5A49F9702F86F44F0017AECC /* VenueAmenitisSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueAmenitisSection.swift; sourceTree = "<group>"; };
+		5A49F9722F86F4590017AECC /* VenueOffersSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueOffersSection.swift; sourceTree = "<group>"; };
+		5A49F9742F86F4680017AECC /* VenueDescriptionSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueDescriptionSection.swift; sourceTree = "<group>"; };
+		5A49F9762F86F4710017AECC /* VenueUsersRatingSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueUsersRatingSection.swift; sourceTree = "<group>"; };
+		5A49F9782F86F47B0017AECC /* VenueSortBySection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueSortBySection.swift; sourceTree = "<group>"; };
+		5A49F97A2F86F4850017AECC /* VenueUsersReviewSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueUsersReviewSection.swift; sourceTree = "<group>"; };
+		5A49F97C2F86F4910017AECC /* VenueBookNowSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueBookNowSection.swift; sourceTree = "<group>"; };
+		5A49F97E2F86F6950017AECC /* VenueUserReviewsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueUserReviewsSheet.swift; sourceTree = "<group>"; };
 		5A5B1D4B2EDB8875007FCDEC /* LogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogoView.swift; sourceTree = "<group>"; };
 		5A5B1D4D2EDB891B007FCDEC /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		5A5B1D4F2EDB89AB007FCDEC /* GoogleAndAppleSignin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleAndAppleSignin.swift; sourceTree = "<group>"; };
@@ -64,10 +96,14 @@
 		5A6B26A12EE2C6B00090AAD5 /* SelectSportFooterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportFooterView.swift; sourceTree = "<group>"; };
 		5A794B8A2F5D4429001336E0 /* GoogleSignInManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleSignInManager.swift; sourceTree = "<group>"; };
 		5A794B8C2F5D4449001336E0 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
+		5A9429AA2F672B5B00EEFED6 /* VenueDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueDetailsView.swift; sourceTree = "<group>"; };
+		5A94EA5D2F894C3D0014867C /* VenueBookigRate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VenueBookigRate.swift; sourceTree = "<group>"; };
 		5A9B110E2EDD0C7F007361AB /* UserInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfoView.swift; sourceTree = "<group>"; };
 		5A9B11112EDD566B007361AB /* MaterialOutlinedTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialOutlinedTextField.swift; sourceTree = "<group>"; };
 		5A9B11152EDD5719007361AB /* SelectSportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportView.swift; sourceTree = "<group>"; };
 		5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectSportHeaderView.swift; sourceTree = "<group>"; };
+		5AB3A4BA2F8B97230022A88B /* PriceRulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceRulesView.swift; sourceTree = "<group>"; };
+		5AB3A4BD2F8BA3FB0022A88B /* SelectBookingDateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectBookingDateView.swift; sourceTree = "<group>"; };
 		5AB911B62F508E630068287E /* StartPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartPlayingView.swift; sourceTree = "<group>"; };
 		5AB911B82F5094C40068287E /* CoachingSessionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachingSessionsView.swift; sourceTree = "<group>"; };
 		5AB911BA2F50960F0068287E /* playAndBookCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = playAndBookCardView.swift; sourceTree = "<group>"; };
@@ -82,6 +118,8 @@
 			files = (
 				5A794B892F5D436D001336E0 /* GoogleSignInSwift in Frameworks */,
 				5A5B1D532EDB9C3C007FCDEC /* IQKeyboardManagerSwift in Frameworks */,
+				5A59737C2F7A6017007DEB57 /* Cosmos in Frameworks */,
+				5AB3A4C12F8BA74A0022A88B /* FSCalendar in Frameworks */,
 				5A794B872F5D436D001336E0 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -89,6 +127,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5A103F052F6464CB0039A049 /* RoundView */ = {
+			isa = PBXGroup;
+			children = (
+				5A103F062F6465120039A049 /* RoundView.swift */,
+			);
+			path = RoundView;
+			sourceTree = "<group>";
+		};
 		5A3586222ED99400003E225F = {
 			isa = PBXGroup;
 			children = (
@@ -181,8 +227,10 @@
 				5A3586502ED994EE003E225F /* MainTabBarView.swift */,
 				5A35864C2ED994EE003E225F /* HomeView */,
 				5A35864A2ED994EE003E225F /* BookingView */,
+				5A103F052F6464CB0039A049 /* RoundView */,
 				5A3586472ED994EE003E225F /* ActivitiesView */,
 				5A35864E2ED994EE003E225F /* MoreView */,
+				5A9429A92F672AF200EEFED6 /* BookVenue */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -194,6 +242,42 @@
 				5A794B8A2F5D4429001336E0 /* GoogleSignInManager.swift */,
 			);
 			path = Managers;
+			sourceTree = "<group>";
+		};
+		5A47F2CA2F8ECFB30050AB5D /* ReviewBooking */ = {
+			isa = PBXGroup;
+			children = (
+				5A47F2CB2F8ECFEB0050AB5D /* ReviewBookingView.swift */,
+			);
+			path = ReviewBooking;
+			sourceTree = "<group>";
+		};
+		5A49F9692F86F3E50017AECC /* VenueDetails */ = {
+			isa = PBXGroup;
+			children = (
+				5A9429AA2F672B5B00EEFED6 /* VenueDetailsView.swift */,
+				5A49F96A2F86F4250017AECC /* VenueimageView.swift */,
+				5A49F96C2F86F4350017AECC /* VenueNameSection.swift */,
+				5A49F96E2F86F4450017AECC /* VenueActionsSection.swift */,
+				5A49F9702F86F44F0017AECC /* VenueAmenitisSection.swift */,
+				5A49F9722F86F4590017AECC /* VenueOffersSection.swift */,
+				5A49F9742F86F4680017AECC /* VenueDescriptionSection.swift */,
+				5A49F9762F86F4710017AECC /* VenueUsersRatingSection.swift */,
+				5A49F9782F86F47B0017AECC /* VenueSortBySection.swift */,
+				5A49F97A2F86F4850017AECC /* VenueUsersReviewSection.swift */,
+				5A49F97C2F86F4910017AECC /* VenueBookNowSection.swift */,
+				5A49F97E2F86F6950017AECC /* VenueUserReviewsSheet.swift */,
+			);
+			path = VenueDetails;
+			sourceTree = "<group>";
+		};
+		5A49F9802F86FFA40017AECC /* VenueBookingRate */ = {
+			isa = PBXGroup;
+			children = (
+				5A94EA5D2F894C3D0014867C /* VenueBookigRate.swift */,
+				5AB3A4BA2F8B97230022A88B /* PriceRulesView.swift */,
+			);
+			path = VenueBookingRate;
 			sourceTree = "<group>";
 		};
 		5A5B1D4A2EDB87DD007FCDEC /* UserLogIn */ = {
@@ -227,6 +311,17 @@
 			path = OnBoarding;
 			sourceTree = "<group>";
 		};
+		5A9429A92F672AF200EEFED6 /* BookVenue */ = {
+			isa = PBXGroup;
+			children = (
+				5A49F9692F86F3E50017AECC /* VenueDetails */,
+				5A49F9802F86FFA40017AECC /* VenueBookingRate */,
+				5AB3A4BC2F8BA3BE0022A88B /* VenueBookingDate */,
+				5A47F2CA2F8ECFB30050AB5D /* ReviewBooking */,
+			);
+			path = BookVenue;
+			sourceTree = "<group>";
+		};
 		5A9B110D2EDD0C3A007361AB /* UserInfo */ = {
 			isa = PBXGroup;
 			children = (
@@ -252,6 +347,14 @@
 				5A9B11172EDD5E45007361AB /* SelectSportHeaderView.swift */,
 			);
 			path = SportSelectionOnBoarded;
+			sourceTree = "<group>";
+		};
+		5AB3A4BC2F8BA3BE0022A88B /* VenueBookingDate */ = {
+			isa = PBXGroup;
+			children = (
+				5AB3A4BD2F8BA3FB0022A88B /* SelectBookingDateView.swift */,
+			);
+			path = VenueBookingDate;
 			sourceTree = "<group>";
 		};
 		5ADA344A2F162F8B0034417E /* SetLocation */ = {
@@ -290,6 +393,8 @@
 				5A5B1D522EDB9C3C007FCDEC /* IQKeyboardManagerSwift */,
 				5A794B862F5D436D001336E0 /* GoogleSignIn */,
 				5A794B882F5D436D001336E0 /* GoogleSignInSwift */,
+				5A59737B2F7A6017007DEB57 /* Cosmos */,
+				5AB3A4C02F8BA74A0022A88B /* FSCalendar */,
 			);
 			productName = InstaPlay;
 			productReference = 5A35862B2ED99400003E225F /* InstaPlay.app */;
@@ -303,7 +408,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2610;
-				LastUpgradeCheck = 2610;
+				LastUpgradeCheck = 2630;
 				TargetAttributes = {
 					5A35862A2ED99400003E225F = {
 						CreatedOnToolsVersion = 26.1.1;
@@ -322,6 +427,8 @@
 			packageReferences = (
 				5A5B1D512EDB9C3C007FCDEC /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 				5A794B852F5D436D001336E0 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				5A59737A2F7A6017007DEB57 /* XCRemoteSwiftPackageReference "Cosmos" */,
+				5AB3A4BF2F8BA74A0022A88B /* XCRemoteSwiftPackageReference "FSCalendar" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5A35862C2ED99400003E225F /* Products */;
@@ -351,13 +458,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A49F9772F86F4710017AECC /* VenueUsersRatingSection.swift in Sources */,
+				5A49F97B2F86F4850017AECC /* VenueUsersReviewSection.swift in Sources */,
+				5A94EA5E2F894C3D0014867C /* VenueBookigRate.swift in Sources */,
 				5A6B26A22EE2C6B00090AAD5 /* SelectSportFooterView.swift in Sources */,
 				5A101A3F2EDC533300D56505 /* VerificationCodeView.swift in Sources */,
 				5A3586402ED99499003E225F /* ContentView.swift in Sources */,
 				5A5B1D562EDBD6C9007FCDEC /* OTPTextField.swift in Sources */,
 				5A43C4A32EDA6C5E003C255E /* UserLogInView.swift in Sources */,
+				5A9429AB2F672B5B00EEFED6 /* VenueDetailsView.swift in Sources */,
 				5A5B1D4C2EDB8875007FCDEC /* LogoView.swift in Sources */,
+				5AB3A4BB2F8B97230022A88B /* PriceRulesView.swift in Sources */,
+				5AB3A4BE2F8BA3FB0022A88B /* SelectBookingDateView.swift in Sources */,
+				5A49F9712F86F44F0017AECC /* VenueAmenitisSection.swift in Sources */,
 				5A3586522ED994EE003E225F /* BookingView.swift in Sources */,
+				5A49F9732F86F4590017AECC /* VenueOffersSection.swift in Sources */,
 				5A9B11122EDD566B007361AB /* MaterialOutlinedTextField.swift in Sources */,
 				5A3586532ED994EE003E225F /* MainTabBarView.swift in Sources */,
 				5A9B11182EDD5E45007361AB /* SelectSportHeaderView.swift in Sources */,
@@ -365,18 +480,27 @@
 				5A3586542ED994EE003E225F /* HomeView.swift in Sources */,
 				5AB911B92F5094C40068287E /* CoachingSessionsView.swift in Sources */,
 				5A9B110F2EDD0C7F007361AB /* UserInfoView.swift in Sources */,
+				5A49F97D2F86F4910017AECC /* VenueBookNowSection.swift in Sources */,
 				5A794B8D2F5D4449001336E0 /* UIViewController+Extension.swift in Sources */,
+				5A49F96B2F86F4250017AECC /* VenueimageView.swift in Sources */,
 				5A3586552ED994EE003E225F /* ActivitiesView.swift in Sources */,
 				5A3586562ED994EE003E225F /* MoreView.swift in Sources */,
 				5AEA90302F1C5E5000CBC1BC /* PhotoSetting.swift in Sources */,
 				5A43C4AE2EDA6D03003C255E /* constants.swift in Sources */,
 				5ADA344C2F16309F0034417E /* SetLocationView.swift in Sources */,
 				5A5B1D502EDB89AB007FCDEC /* GoogleAndAppleSignin.swift in Sources */,
+				5A49F9792F86F47B0017AECC /* VenueSortBySection.swift in Sources */,
+				5A49F97F2F86F6950017AECC /* VenueUserReviewsSheet.swift in Sources */,
 				5A9B11162EDD5719007361AB /* SelectSportView.swift in Sources */,
+				5A49F96F2F86F4450017AECC /* VenueActionsSection.swift in Sources */,
 				5A794B8B2F5D4429001336E0 /* GoogleSignInManager.swift in Sources */,
 				5AB911BB2F50960F0068287E /* playAndBookCardView.swift in Sources */,
 				5AB911B72F508E630068287E /* StartPlayingView.swift in Sources */,
+				5A49F9752F86F4680017AECC /* VenueDescriptionSection.swift in Sources */,
+				5A103F072F6465120039A049 /* RoundView.swift in Sources */,
+				5A49F96D2F86F4350017AECC /* VenueNameSection.swift in Sources */,
 				5A3586412ED99499003E225F /* InstaPlayApp.swift in Sources */,
+				5A47F2CC2F8ECFEB0050AB5D /* ReviewBookingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -442,6 +566,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -499,6 +624,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -524,6 +650,7 @@
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -561,6 +688,7 @@
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -602,6 +730,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		5A59737A2F7A6017007DEB57 /* XCRemoteSwiftPackageReference "Cosmos" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/evgenyneu/Cosmos.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 25.0.1;
+			};
+		};
 		5A5B1D512EDB9C3C007FCDEC /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager.git";
@@ -618,9 +754,22 @@
 				minimumVersion = 9.1.0;
 			};
 		};
+		5AB3A4BF2F8BA74A0022A88B /* XCRemoteSwiftPackageReference "FSCalendar" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/WenchaoD/FSCalendar";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.8.4;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		5A59737B2F7A6017007DEB57 /* Cosmos */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A59737A2F7A6017007DEB57 /* XCRemoteSwiftPackageReference "Cosmos" */;
+			productName = Cosmos;
+		};
 		5A5B1D522EDB9C3C007FCDEC /* IQKeyboardManagerSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5A5B1D512EDB9C3C007FCDEC /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
@@ -635,6 +784,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 5A794B852F5D436D001336E0 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignInSwift;
+		};
+		5AB3A4C02F8BA74A0022A88B /* FSCalendar */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5AB3A4BF2F8BA74A0022A88B /* XCRemoteSwiftPackageReference "FSCalendar" */;
+			productName = FSCalendar;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct UserLogInView: View {
     
-    @EnvironmentObject var router: AppRouterViewModel
+    @EnvironmentObject var router: AppCoordinator
 
 
     var body: some View {

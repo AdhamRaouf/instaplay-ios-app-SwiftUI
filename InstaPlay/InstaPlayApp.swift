@@ -5,27 +5,12 @@
 //  Created by Adham Raouf on 28/11/2025.
 //
 
+
 import SwiftUI
 import IQKeyboardManagerSwift
 import IQKeyboardToolbarManager
 import Combine
 
-@main
-struct InstaPlayApp: App {
-    
-    init() {
-        IQKeyboardManager.shared.isEnabled = true
-        IQKeyboardManager.shared.resignOnTouchOutside = true
-        IQKeyboardToolbarManager.shared.isEnabled = false
-    }
-    
-    var body: some Scene {
-        WindowGroup {
-            RootView()
-            // .ignoresSafeArea()
-        }
-    }
-}
 
 
 protocol IntrospectionService {
@@ -42,7 +27,7 @@ final class MockIntrospectionService: IntrospectionService {
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
             
             let mockResponse = Introspection(
-                id: 87698,
+                id: nil,
                 active: true,
                 sportOnBoarded: true,
                 locationOnBoarded: true,
@@ -62,196 +47,136 @@ struct Introspection: Decodable {
     let avatarOnBoarded: Bool
 }
 
-enum IntrospectionFlow: Hashable {
-    case loading
-    case login
-    case VerificationCodeView
-    case userInfo
-    case selectSport
-    case setLocation
-    case photoSetting
-}
 
 
 
-enum MainAppFlow: Hashable {
-    case main
-    
-}
-
-
-
-final class AppRouterViewModel: ObservableObject {
-    
-    
-    enum AppRoot {
-        case introspection
-        case main
+@main
+struct InstaPlayApp: App {
+    init() {
+        IQKeyboardManager.shared.isEnabled = true
+        IQKeyboardManager.shared.resignOnTouchOutside = true
+        IQKeyboardToolbarManager.shared.isEnabled = false
     }
     
-    @Published var root: AppRoot = .introspection
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .ignoresSafeArea()
+        }
+    }
+}
+
+// MARK: - Coordinator
+
+final class AppCoordinator: ObservableObject {
     
-    @Published var introspectionPath = NavigationPath()
-    @Published var mainPath = NavigationPath()
-    
-    
+    // The one source of truth — just a String tag, no enum
+    @Published var currentScreen: String = "loading"
     @Published var emailOrPhone: String = ""
     @Published var usePhone: Bool = false
     @Published var isChecked: Bool = false
-    
-    @Published var selectedLocation: String = "Select Location"
-    
-    @Published var didFinishIntrospection = false
+    @Published var selectedLocation: String?
+    @Published var isInMainApp: Bool = false
     
     private let introspectionService: IntrospectionService
     
-    
-    
-    func pushIntro(_ flow: IntrospectionFlow) {
-        introspectionPath.append(flow)
-    }
-    
-    func resetIntro(to flow: IntrospectionFlow) {
-        introspectionPath = NavigationPath()
-        introspectionPath.append(flow)
-    }
-    
-    func finishIntrospection() {
-        root = .main
-        mainPath = NavigationPath()
-        mainPath.append(MainAppFlow.main) // push animation
-    }
-    
-    
-    func pushmain(_ flow: MainAppFlow) {
-        mainPath.append(flow)
-    }
-    
-    
-    init(introspectionService: IntrospectionService) {
-        self.introspectionService = introspectionService
+    init(service: IntrospectionService = MockIntrospectionService()) {
+        self.introspectionService = service
         fetchIntrospection()
     }
     
+    // MARK: - Navigation
     
-    private func fetchIntrospection() {
-        introspectionService.fetchIntrospection { [weak self] introspection in
-            DispatchQueue.main.async {
-                guard let self else { return }
-                
-                guard let introspection else {
-                    self.resetIntro(to: .login)
-                    return
-                }
-                
-                if introspection.id == nil {
-                    self.resetIntro(to: .login)
-                } else if !introspection.active {
-                    self.resetIntro(to: .userInfo)
-                } else if !introspection.sportOnBoarded {
-                    self.resetIntro(to: .selectSport)
-                } else if !introspection.locationOnBoarded {
-                    self.resetIntro(to: .setLocation)
-                } else if !introspection.avatarOnBoarded {
-                    self.resetIntro(to: .photoSetting)
-                } else {
-                    self.finishIntrospection()
-                }
-            }
+    func show(_ screen: String) {
+        withAnimation {
+            currentScreen = screen
         }
     }
     
+    func goToMain() {
+        withAnimation {
+            isInMainApp = true
+        }
+    }
     
+    // MARK: - Introspection
     
-    
+    private func fetchIntrospection() {
+        introspectionService.fetchIntrospection { [weak self] result in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                guard let result else { self.show("login"); return }
+                
+                if result.id == nil            { self.show("login") }
+                else if !result.active         { self.show("userInfo") }
+                else if !result.sportOnBoarded { self.show("selectSport") }
+                else if !result.locationOnBoarded { self.show("setLocation") }
+                else if !result.avatarOnBoarded   { self.show("photoSetting") }
+                else                           { self.goToMain() }
+            }
+        }
+    }
 }
 
+// MARK: - RootView
 
 struct RootView: View {
-    
-    @StateObject private var router =
-    AppRouterViewModel(introspectionService: MockIntrospectionService())
+    @StateObject private var coordinator = AppCoordinator()
     
     var body: some View {
         Group {
-            switch router.root {
-                
-            case .introspection:
-                IntrospectionStack()
-                
-            case .main:
-                MainStack()
+            if coordinator.isInMainApp {
+                MainStack(coordinator: coordinator)
+            } else {
+                OnboardingStack(coordinator: coordinator)
             }
         }
-        .environmentObject(router)
-        
+        .environmentObject(coordinator)
     }
 }
 
-struct IntrospectionStack: View {
-    
-    @EnvironmentObject var router: AppRouterViewModel
+// MARK: - Onboarding Stack
+
+struct OnboardingStack: View {
+    @ObservedObject var coordinator: AppCoordinator
     
     var body: some View {
-        NavigationStack(path: $router.introspectionPath) {
-            
-            ProgressView()
-                .navigationDestination(for: IntrospectionFlow.self) { flow in
-                    destination(for: flow)
-                }
+        NavigationStack {
+            screenView(for: coordinator.currentScreen)
+                .navigationBarBackButtonHidden(true)
         }
     }
     
     @ViewBuilder
-    private func destination(for flow: IntrospectionFlow) -> some View {
-        switch flow {
-            
-        case .login:
+    private func screenView(for screen: String) -> some View {
+        switch screen {
+        case "login":
             UserLogInView()
-                .navigationBarBackButtonHidden(true)
-        case .VerificationCodeView:
+        case "verificationCode":
             VerificationCodeView()
-            
-        case .userInfo:
+        case "userInfo":
             UserInfoView()
-                .navigationBarBackButtonHidden(true)
-        case .selectSport:
+        case "selectSport":
             SelectSportView()
-                .navigationBarBackButtonHidden(true)
-            
-        case .setLocation:
-            SetLocationView(router: router, isSaveButtonHidden: false)
-                .navigationBarBackButtonHidden(true)
-        case .photoSetting:
-            PhotoSetting(
-                router: router, onFinish: {
-                    router.finishIntrospection()
-                }
-            )
-            .navigationBarBackButtonHidden(true)
+        case "setLocation":
+            SetLocationView(router: coordinator, isSaveButtonHidden: false)
+        case "photoSetting":
+            PhotoSetting(router: coordinator) {
+                coordinator.goToMain()
+            }
         default:
             ProgressView()
         }
     }
 }
 
+// MARK: - Main Stack
 
 struct MainStack: View {
-    
-    @EnvironmentObject var router: AppRouterViewModel
+    @ObservedObject var coordinator: AppCoordinator
     
     var body: some View {
-        NavigationStack(path: $router.mainPath) {
-            
-            MainTabBarRepresentable(router: router)
-                .navigationDestination(for: MainAppFlow.self) { flow in
-                    switch flow {
-                    case .main:
-                        MainTabBarRepresentable(router: router)
-                            .ignoresSafeArea()
-                            .navigationBarBackButtonHidden(true)
-                    }
-                }
-        }
+        MainTabBarView(router: coordinator)
+            .ignoresSafeArea()
     }
 }

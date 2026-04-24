@@ -19,7 +19,7 @@ struct SportSelectionView: View {
         }
     }
     
-    @ObservedObject var router: AppRouterViewModel
+    @ObservedObject var router: AppCoordinator
 
     
     private let columns: [GridItem] = Array(repeating: GridItem(.flexible(minimum: 20, maximum: 100)), count: 4)
@@ -47,8 +47,7 @@ struct SportSelectionView: View {
 
             
             Button {
-                router.pushIntro(.setLocation)
-
+                router.show("setLocation")
             } label: {
                 Text("Done")
                     .defultButton(geo: geo, isButtonEnabled: false, widthP: 1.2)

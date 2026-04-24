@@ -1,5 +1,5 @@
 {
-  "originHash" : "dc2b60200e6243b1a017eebeba4ef8251dd023908a9cfa52a650b494c466a87d",
+  "originHash" : "7ae2b446b7ced77d858168114f78c2dcfecb0f7c4a46437b0a02114fb400acb0",
   "pins" : [
     {
       "identity" : "app-check",
@@ -17,6 +17,24 @@
       "state" : {
         "revision" : "145104f5ea9d58ae21b60add007c33c1cc0c948e",
         "version" : "2.0.0"
+      }
+    },
+    {
+      "identity" : "cosmos",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/evgenyneu/Cosmos.git",
+      "state" : {
+        "revision" : "40ba10aaf175bf50abefd0e518bd3b40862af3b1",
+        "version" : "25.0.1"
+      }
+    },
+    {
+      "identity" : "fscalendar",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/WenchaoD/FSCalendar",
+      "state" : {
+        "revision" : "0fbdec5172fccb90f707472eeaea4ffe095278f6",
+        "version" : "2.8.4"
       }
     },
     {

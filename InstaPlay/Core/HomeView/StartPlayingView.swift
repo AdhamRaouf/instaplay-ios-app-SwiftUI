@@ -109,7 +109,6 @@ struct StartPlayingView: View {
         // 👇 First soft wide shadow
         .shadow(color: Color.black.opacity(0.18), radius: 15, x: 0, y: 5)
         .padding(.horizontal, 16)
-        .padding(.top, 16)
         
     }
 }

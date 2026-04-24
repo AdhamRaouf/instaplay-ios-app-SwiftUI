@@ -9,7 +9,7 @@ import SwiftUI
 
 struct SelectSportView: View {
     
-    @EnvironmentObject var router: AppRouterViewModel
+    @EnvironmentObject var router: AppCoordinator
 
     
     var body: some View {

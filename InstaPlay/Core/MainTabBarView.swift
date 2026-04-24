@@ -8,130 +8,13 @@
 import SwiftUI
 
 
-
-struct MainTabBarRepresentable: UIViewControllerRepresentable {
-    
-    @ObservedObject var router: AppRouterViewModel
-
-    func makeUIViewController(context: Context) -> UITabBarController {
-        let tabBarController = MainTabBarController(router: router)
-        return tabBarController
-    }
-    
-    func updateUIViewController(_ uiViewController: UITabBarController, context: Context) {
-        // nothing needed for static tabs; implement if you need updates
-    }
-}
-
-
-class MainTabBarController: UITabBarController {
-    
-    
-    let router: AppRouterViewModel
-     
-     init(router: AppRouterViewModel) {
-         self.router = router
-         super.init(nibName: nil, bundle: nil)
-     }
-     
-     required init?(coder: NSCoder) {
-         fatalError("init(coder:) has not been implemented")
-     }
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        
-        let homeVC = makeNavController(rootView: HomeView(), title: "HOME", imageName: "Home", showMainNavBar: true)
-        let bookingVC = makeNavController(rootView: BookingView(), title: "BOOKING", imageName: "Calendar", showMainNavBar: true)
-        let activitiesVC = makeNavController(rootView: ActivitiesView(), title: "ACTIVITIES", imageName: "Football", showMainNavBar: true)
-        let moreVC = makeNavController(rootView: MoreView(), title: "MORE", imageName: "menu")
-        
-        viewControllers = [homeVC, bookingVC, activitiesVC, moreVC]
-        
-        configureAppearance()
-    }
-    
-        
-    
-    private func makeNavController<V: View>(rootView: V, title: String, imageName: String, showMainNavBar: Bool = false ) -> UINavigationController {
-        
-        let nav = UINavigationController()
-        
-        let wrappedView: AnyView
-        
-        if showMainNavBar {
-            wrappedView = AnyView(
-                WithMainNavBar(router: self.router) {
-                    rootView
-                } onBellTap: {
-                    let hosting = UIHostingController(rootView: NotificationView())
-                    hosting.hidesBottomBarWhenPushed = true
-                    nav.pushViewController(hosting, animated: true)
-                } onLocationTap: {
-                    
-
-                       let hosting = UIHostingController(
-                        rootView: SetLocationView(router: self.router, isSaveButtonHidden: true)
-                       )
-
-                       hosting.modalPresentationStyle = .pageSheet
-
-                       if let sheet = hosting.sheetPresentationController {
-                           sheet.detents = [.medium(), .large()]
-                           sheet.prefersGrabberVisible = true
-                       }
-
-                       nav.present(hosting, animated: true)
-                }
-            )
-        } else {
-            wrappedView = AnyView(rootView)
-        }
-        
-        let hosting = UIHostingController(rootView: wrappedView)
-        nav.viewControllers = [hosting]
-        nav.setNavigationBarHidden(true, animated: true)
-        
-        let image = UIImage(named: imageName)
-        nav.tabBarItem = UITabBarItem(title: title, image: image, selectedImage: image)
-        
-        return nav
-    }
-    
-  
-    private func configureAppearance() {
-        // Use UITabBarAppearance to control both selected and unselected appearance reliably
-        let appearance = UITabBarAppearance()
-        appearance.configureWithDefaultBackground()
-        
-        // Unselected (gray) tab items - both icon and text
-        appearance.stackedLayoutAppearance.normal.iconColor = .systemGray
-        appearance.stackedLayoutAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.systemGray]
-        
-        // Selected (green) tab items - both icon and text
-        let selectedColor = UIColor(red: 0/255, green: 120/255, blue: 74/255, alpha: 1) // #00784A like you used earlier
-        appearance.stackedLayoutAppearance.selected.iconColor = selectedColor
-        appearance.stackedLayoutAppearance.selected.titleTextAttributes = [.foregroundColor: selectedColor]
-        
-        tabBar.standardAppearance = appearance
-        if #available(iOS 15.0, *) {
-            tabBar.scrollEdgeAppearance = appearance
-        }
-        
-        // Also set tint/unselectedItemTint as a fallback for older iOS behavior
-        tabBar.tintColor = selectedColor
-        tabBar.unselectedItemTintColor = .systemGray
-    }
-}
-
-
 struct MainNavBarView: View {
     
     
     let onBellTap: () -> Void
     let onLocationTap: () -> Void
     
-    @ObservedObject var router: AppRouterViewModel
+    @ObservedObject var router: AppCoordinator
     
     var body: some View {
         VStack(spacing: 0) {
@@ -146,7 +29,8 @@ struct MainNavBarView: View {
                         Image("mappin")
                             .foregroundColor(Color(red: 0/255, green: 120/255, blue: 74/255))
                         
-                        Text(router.selectedLocation)                            .lineLimit(1)
+                        Text(router.selectedLocation ?? "Select Location")
+                            .lineLimit(1)
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundColor(Color(red: 18/255, green: 52/255, blue: 38/255))
                         
@@ -190,9 +74,9 @@ struct MainNavBarView: View {
             .background(.white)
             
         }
-      
+        
     }
-       
+    
 }
 
 
@@ -201,10 +85,10 @@ struct WithMainNavBar<Content: View>: View {
     let content: Content
     let onBellTap: () -> Void
     let onLocationTap: () -> Void
-    let router: AppRouterViewModel
+    let router: AppCoordinator
     
     init(
-        router: AppRouterViewModel,
+        router: AppCoordinator,
         @ViewBuilder content: () -> Content,
         onBellTap: @escaping () -> Void,
         onLocationTap: @escaping () -> Void
@@ -218,7 +102,7 @@ struct WithMainNavBar<Content: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             MainNavBarView(onBellTap: onBellTap, onLocationTap: onLocationTap, router: router)
-                        content
+            content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(Color.white)
@@ -226,51 +110,204 @@ struct WithMainNavBar<Content: View>: View {
 }
 
 
-struct NotificationView: View {
-    @Environment(\.dismiss) private var dismiss
 
+
+
+
+
+struct MainTabBarView: View {
+    
+    @State private var selectedTab: AppTab = .home
+    @ObservedObject var router: AppCoordinator
+    
+    // Navigation state for each tab that needs it
+    @State private var homePath = NavigationPath()
+    @State private var bookingPath = NavigationPath()
+    @State private var roundPath = NavigationPath()
+    @State private var activitiesPath = NavigationPath()
+    @State private var morePath = NavigationPath()
+
+    // Location sheet
+    @State private var showLocationSheet = false
     
     var body: some View {
-        GeometryReader { geo in
-            VStack {
-            ZStack {
-                HStack {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "chevron.left")
+        TabView(selection: $selectedTab) {
+            
+            // HOME
+            NavigationStack(path: $homePath) {
+                WithMainNavBar(router: router) {
+                    HomeView()
+                } onBellTap: {
+                    homePath.append("notifications")
+                } onLocationTap: {
+                    showLocationSheet = true
+                }
+                .navigationDestination(for: String.self) { route in
+                    if route == "notifications" { NotificationView() }
+                }
+            }
+            .tabItem {
+                Label {
+                    Text("Home")
+                } icon: {
+                    Image("Home")
+                        .renderingMode(.template)
+                }
+            }
+            .tag(AppTab.home)
+            
+            // BOOKING
+            NavigationStack(path: $bookingPath) {
+                WithMainNavBar(router: router) {
+                    BookingView(bookingPath: $bookingPath)
+                } onBellTap: {
+                    bookingPath.append("notifications")
+                } onLocationTap: {
+                    showLocationSheet = true
+                }
+                .navigationDestination(for: String.self) { route in
+                    if route == "notifications" { NotificationView() }
+                }
+                .navigationDestination(for: BookingRoute.self) { route in
+                    switch route {
+                    case .venueDetails(let venue):
+                        VenueDetailsView(venue: venue, bookingPath: $bookingPath)
+                    case .bookingRate(let venue):
+                        VenueBookingRate(venue: venue, bookingPath: $bookingPath)
+                    case .selectDate(let venue):
+                        SelectBookingDateView(bookingPath: $bookingPath, venue: venue)
+                    case .reviewBooking(let venue):
+                        ReviewBookingView(bookingPath: $bookingPath, selectedTab: $selectedTab, venue: venue)
                     }
-                    .padding()
-                    .background(Color.white)
-                    .foregroundColor(.black)
-                    .clipShape(Circle())
-                    .shadow(radius: 2)
-                    
-                    Spacer()
-                    
                 }
-                .padding(.leading)
             }
-            
-            ZStack {
-                VStack {
-                    
-                    
-                    
-                    Text("Notifications")
-                        .font(.largeTitle)
-                        .bold()
-                    
-                    
-                    
+            .tabItem {
+                Label {
+                    Text("Booking")
+                } icon: {
+                    Image("Calendar")
+                        .renderingMode(.template)
                 }
-                .navigationBarTitleDisplayMode(.inline)
             }
-        }
-        }
+            .tag(AppTab.booking)
             
+            // ROUND
+            NavigationStack(path: $roundPath) {
+                WithMainNavBar(router: router) {
+                    RoundView()
+                } onBellTap: {
+                    roundPath.append("notifications")
+                } onLocationTap: {
+                    showLocationSheet = true
+                }
+                .navigationDestination(for: String.self) { route in
+                    if route == "notifications" { NotificationView() }
+                }
+            }
+            .tabItem {
+                Label {
+                    Text("Round")
+                } icon: {
+                    Image("boxing")
+                        .renderingMode(.template)
+                }
+            }
+            .tag(AppTab.round)
             
+            // ACTIVITIES
+            NavigationStack(path: $activitiesPath) {
+                WithMainNavBar(router: router) {
+                    ActivitiesView()
+                } onBellTap: {
+                    activitiesPath.append("notifications")
+                } onLocationTap: {
+                    showLocationSheet = true
+                }
+                .navigationDestination(for: String.self) { route in
+                    if route == "notifications" { NotificationView() }
+                }
+            }
+            .tabItem {
+                Label {
+                    Text("Activities")
+                } icon: {
+                    Image("Football")
+                        .renderingMode(.template)
+                }
+            }
+            .tag(AppTab.activities)
+            
+            // MORE — no nav bar
+            NavigationStack(path: $morePath) {
+                MoreView()
+            }
+            .tabItem {
+                Label {
+                    Text("More")
+                } icon: {
+                    Image("menu")
+                        .renderingMode(.template)
+                }
+            }
+            .tag(AppTab.more)
+        }
+        .tint(Color(hex: "#00784A"))
+        // Location sheet — shared across all tabs
+        .sheet(isPresented: $showLocationSheet) {
+            SetLocationView(router: router, isSaveButtonHidden: true)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .onAppear {
+            let appearance = UITabBarAppearance()
+            appearance.configureWithOpaqueBackground()
+            
+            let unselected = appearance.stackedLayoutAppearance.normal
+            unselected.iconColor = .systemGray
+            unselected.titleTextAttributes = [.foregroundColor: UIColor.systemGray]
+            
+            let selected = appearance.stackedLayoutAppearance.selected
+            selected.iconColor = UIColor(Color(hex: "#00784A"))
+            selected.titleTextAttributes = [
+                .foregroundColor: UIColor(Color(hex: "#00784A")),
+                .font: UIFont.systemFont(ofSize: 10, weight: .bold)
+            ]
+            
+            UITabBar.appearance().standardAppearance = appearance
+            UITabBar.appearance().scrollEdgeAppearance = appearance
+        }
+    }
+}
 
+
+
+// MARK: - Tab enum
+enum AppTab { case home, booking, round, activities, more }
+
+
+
+
+
+struct NotificationView: View {
+    
+    var body: some View {
+            VStack {
+                Text("Notifications")
+                    .font(.largeTitle)
+                    .bold()
+            }
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Notifications")
+            .toolbar(.hidden, for: .tabBar)
     }
     
+}
+
+
+
+enum BookingRoute: Hashable {
+    case venueDetails(Venue)
+    case bookingRate(Venue)
+    case selectDate(Venue)
+    case reviewBooking(Venue)
 }

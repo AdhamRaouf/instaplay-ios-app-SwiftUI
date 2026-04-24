@@ -21,7 +21,7 @@ struct User {
 
 struct UserInfoView: View {
     
-    @EnvironmentObject var router: AppRouterViewModel
+    @EnvironmentObject var router: AppCoordinator
 
     @State private var UserInfo: User = User(FirstName: "", LastName: "", Email: "", PhoneNumber: "")
     
@@ -106,7 +106,7 @@ struct UserInfoView: View {
                     Button {
                         print("PROCEED tapped!")
                         
-                        router.pushIntro(.selectSport)
+                        router.show("selectSport")
 
                     } label: {
                         Text("PROCEED")

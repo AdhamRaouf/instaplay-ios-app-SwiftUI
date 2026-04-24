@@ -29,7 +29,7 @@ struct VerificationCodeView: View {
     
 //    @ObservedObject var router: AppRouterViewModel
 
-    @EnvironmentObject var router: AppRouterViewModel
+    @EnvironmentObject var router: AppCoordinator
 
     
     var body: some View {
@@ -95,7 +95,7 @@ struct VerificationCodeView: View {
         guard otp.count >= maxDigits, !hasSubmitted else { return }
         hasSubmitted = true
         // perform verification logic here if needed, then navigate
-        router.pushIntro(.userInfo)
+        router.show("userInfo")
 
     }
     

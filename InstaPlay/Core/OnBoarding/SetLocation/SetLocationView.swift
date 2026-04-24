@@ -18,7 +18,7 @@ struct SetLocationView: View {
     @StateObject private var locationManager = LocationManager()
     @StateObject private var searchVM = LocationSearchViewModel()
     
-    @ObservedObject var router: AppRouterViewModel
+    @ObservedObject var router: AppCoordinator
     
     @Environment(\.dismiss) private var dismiss
     
@@ -37,7 +37,7 @@ struct SetLocationView: View {
                         .frame(height: 30)
                     } else {
                         Button {
-                            router.pushIntro(.photoSetting)
+                            router.show("photoSetting")
 
                         } label: {
                             Text("SAVE")
@@ -87,7 +87,9 @@ struct SetLocationView: View {
                             location = newAddress
                             searchVM.results = []
                             router.selectedLocation = newAddress
-                            dismiss()
+                            if isSaveButtonHidden {
+                                dismiss()
+                            }
                         }
                     }
 
@@ -124,7 +126,10 @@ struct SetLocationView: View {
                             searchVM.results = []
                             
                             router.selectedLocation = item.title
-                            dismiss()
+                            if isSaveButtonHidden {
+                                dismiss()
+
+                            }
                             
                             searchVM.resolve(item) { coordinate in
                                 print("Lat:", coordinate.latitude)

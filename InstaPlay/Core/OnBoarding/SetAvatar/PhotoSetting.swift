@@ -18,7 +18,7 @@ struct PhotoSetting: View {
     @State private var selectedImage: UIImage? = nil
     @State private var pickedItem: PhotosPickerItem? = nil
     @State private var imageLoadingTask: Task<Void, Never>? = nil
-    @ObservedObject var router: AppRouterViewModel
+    @ObservedObject var router: AppCoordinator
 
     let onFinish: () -> Void   // 🔑 callback
 

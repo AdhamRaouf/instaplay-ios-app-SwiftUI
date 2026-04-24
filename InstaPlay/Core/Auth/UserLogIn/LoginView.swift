@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct LoginView: View {
-    @ObservedObject var router: AppRouterViewModel
+    @ObservedObject var router: AppCoordinator
 
     var geo: GeometryProxy
     
@@ -84,7 +84,7 @@ struct LoginView: View {
                 
                 
                 Button {
-                    router.pushIntro(.VerificationCodeView)
+                    router.show("verificationCode")
                     print("Send OTP for \(router.usePhone ? "phone" : "email") -> \(router.emailOrPhone)")
                 } label: {
                     Text("SEND OTP")
