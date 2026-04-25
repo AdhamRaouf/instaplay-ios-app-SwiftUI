@@ -13,6 +13,10 @@ struct MainNavBarView: View {
     
     let onBellTap: () -> Void
     let onLocationTap: () -> Void
+    let selectedTab: AppTab
+    
+    private var isActivities: Bool { selectedTab == .activities }
+    
     
     @ObservedObject var router: AppCoordinator
     
@@ -27,15 +31,16 @@ struct MainNavBarView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Image("mappin")
-                            .foregroundColor(Color(red: 0/255, green: 120/255, blue: 74/255))
+                            .renderingMode(.template)
+                            .foregroundColor(isActivities ? .white : Color(red: 0/255, green: 120/255, blue: 74/255))
                         
                         Text(router.selectedLocation ?? "Select Location")
                             .lineLimit(1)
                             .font(.system(size: 17, weight: .semibold))
-                            .foregroundColor(Color(red: 18/255, green: 52/255, blue: 38/255))
+                            .foregroundColor(isActivities ? .white : Color(red: 18/255, green: 52/255, blue: 38/255))
                         
                         Image(systemName: "chevron.down")
-                            .foregroundColor(.gray)
+                            .foregroundColor(isActivities ? .white.opacity(0.7) : .gray)
                     }
                 }
                 
@@ -54,7 +59,7 @@ struct MainNavBarView: View {
                     .foregroundColor(.white)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
-                    .background(Color(red: 0/255, green: 120/255, blue: 74/255))
+                    .background(isActivities ? Color(constants.customGreenColor) : Color(red: 0/255, green: 120/255, blue: 74/255))
                     .clipShape(Capsule())
                     
                     Button {
@@ -62,7 +67,8 @@ struct MainNavBarView: View {
                         
                     } label: {
                         Image("bell")
-                            .foregroundColor(Color(red: 255/255, green: 255/255, blue: 255/255))
+                            .renderingMode(.template)
+                            .foregroundColor(isActivities ? .white : Color(red: 0/255, green: 120/255, blue: 74/255))
                     }
                     
                     
@@ -71,6 +77,11 @@ struct MainNavBarView: View {
             }
             .padding(.horizontal)
             .padding(.vertical, 12)
+            .background(
+                isActivities
+                ? Color(red: 0/255, green: 60/255, blue: 37/255)  // dark green
+                : Color.white
+            )
             .background(.white)
             
         }
@@ -86,14 +97,17 @@ struct WithMainNavBar<Content: View>: View {
     let onBellTap: () -> Void
     let onLocationTap: () -> Void
     let router: AppCoordinator
-    
+    let selectedTab: AppTab  // ADD THIS
+
     init(
         router: AppCoordinator,
+        selectedTab: AppTab,  // ADD THIS
         @ViewBuilder content: () -> Content,
         onBellTap: @escaping () -> Void,
         onLocationTap: @escaping () -> Void
     ) {
         self.router = router
+        self.selectedTab = selectedTab  // ADD THIS
         self.content = content()
         self.onBellTap = onBellTap
         self.onLocationTap = onLocationTap
@@ -101,7 +115,7 @@ struct WithMainNavBar<Content: View>: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            MainNavBarView(onBellTap: onBellTap, onLocationTap: onLocationTap, router: router)
+            MainNavBarView(onBellTap: onBellTap, onLocationTap: onLocationTap, selectedTab: selectedTab, router: router)
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -117,7 +131,7 @@ struct WithMainNavBar<Content: View>: View {
 
 struct MainTabBarView: View {
     
-    @State private var selectedTab: AppTab = .home
+    @State private var selectedTab: AppTab = .activities
     @ObservedObject var router: AppCoordinator
     
     // Navigation state for each tab that needs it
@@ -135,7 +149,7 @@ struct MainTabBarView: View {
             
             // HOME
             NavigationStack(path: $homePath) {
-                WithMainNavBar(router: router) {
+                WithMainNavBar(router: router, selectedTab: selectedTab) {
                     HomeView()
                 } onBellTap: {
                     homePath.append("notifications")
@@ -158,7 +172,7 @@ struct MainTabBarView: View {
             
             // BOOKING
             NavigationStack(path: $bookingPath) {
-                WithMainNavBar(router: router) {
+                WithMainNavBar(router: router, selectedTab: selectedTab) {
                     BookingView(bookingPath: $bookingPath)
                 } onBellTap: {
                     bookingPath.append("notifications")
@@ -193,7 +207,7 @@ struct MainTabBarView: View {
             
             // ROUND
             NavigationStack(path: $roundPath) {
-                WithMainNavBar(router: router) {
+                WithMainNavBar(router: router, selectedTab: selectedTab) {
                     RoundView()
                 } onBellTap: {
                     roundPath.append("notifications")
@@ -216,7 +230,7 @@ struct MainTabBarView: View {
             
             // ACTIVITIES
             NavigationStack(path: $activitiesPath) {
-                WithMainNavBar(router: router) {
+                WithMainNavBar(router: router, selectedTab: selectedTab) {
                     ActivitiesView()
                 } onBellTap: {
                     activitiesPath.append("notifications")
@@ -291,14 +305,14 @@ enum AppTab { case home, booking, round, activities, more }
 struct NotificationView: View {
     
     var body: some View {
-            VStack {
-                Text("Notifications")
-                    .font(.largeTitle)
-                    .bold()
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationTitle("Notifications")
-            .toolbar(.hidden, for: .tabBar)
+        VStack {
+            Text("Notifications")
+                .font(.largeTitle)
+                .bold()
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("Notifications")
+        .toolbar(.hidden, for: .tabBar)
     }
     
 }
