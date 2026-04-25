@@ -1,5 +1,5 @@
 {
-  "originHash" : "7ae2b446b7ced77d858168114f78c2dcfecb0f7c4a46437b0a02114fb400acb0",
+  "originHash" : "61f66d4a220cc6ca516a763c4218f3a77f61d5d871c2ecca1cf5871e926941dd",
   "pins" : [
     {
       "identity" : "app-check",
@@ -152,6 +152,15 @@
       "state" : {
         "revision" : "540318ecedd63d883069ae7f1ed811a2df00b6ac",
         "version" : "2.4.0"
+      }
+    },
+    {
+      "identity" : "sdwebimage",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SDWebImage/SDWebImage.git",
+      "state" : {
+        "revision" : "2de3a496eaf6df9a1312862adcfd54acd73c39c0",
+        "version" : "5.21.7"
       }
     }
   ],
